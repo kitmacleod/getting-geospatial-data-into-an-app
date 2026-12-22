@@ -1,22 +1,22 @@
-// UK daily rainfall, read straight from object storage by the browser.
+// UK daily rainfall, read straight from stored files by the browser.
 //
 // The same data is stored twice, cut into pieces ("chunks") in two ways:
-//   maps:   each piece holds the whole UK for 7 days
-//   series: each piece holds the full record for a 10 km x 10 km square
+//   maps:   each piece holds the whole UK for one day
+//   series: each piece holds the whole year for a 50 km x 50 km square
 // The app reads whichever copy suits the question.
 
 import * as zarr from "./vendor/zarrita.js";
 
-// To use your own data, change these addresses and the three names below.
-const HOST = "https://fdri-o.s3-ext.jc.rl.ac.uk";
+// To use your own data, change these addresses and the names below. They can be on
+// another site, as long as that site lets web pages read its files (CORS).
 const STORES = {
-  maps: `${HOST}/hadukgrid-rainfall-timechunk/hadukgrid_rainfall_week_chunks_all.zarr`,
-  series: `${HOST}/hadukgrid-rainfall-spacechunk/hadukgrid_rainfall_10km_chunks_all.zarr`,
+  maps: new URL("data/maps.zarr", import.meta.url).href,
+  series: new URL("data/series.zarr", import.meta.url).href,
 };
 const VARIABLE = "rainfall"; // stored as time, y, x
 const X = "projection_x_coordinate";
 const Y = "projection_y_coordinate";
-const FIRST_VIEW = "2000-01-01";
+const FIRST_VIEW = "2024-01-02";
 const DAY = 86400000;
 
 const $ = (id) => document.getElementById(id);
@@ -80,24 +80,31 @@ function decodeTimes(values, units) {
   return Array.from(values, (v) => start + Number(v) * size);
 }
 
-const isMissing = (value, array) => Number.isNaN(value) || value === array.attrs._FillValue || Math.abs(value) > 1e19;
+// Stored numbers may be packed: real value = stored value x scale_factor + add_offset.
+// Missing values (the sea) become NaN.
+function unpacker(array) {
+  const { _FillValue, scale_factor = 1, add_offset = 0 } = array.attrs;
+  return (stored) => (stored === _FillValue || Math.abs(stored) > 1e19 ? NaN : stored * scale_factor + add_offset);
+}
 
 async function readMap(day) {
   const [days, rows, columns] = maps.chunks;
   if (rows < y.length || columns < x.length) throw new Error("The map copy must hold the whole area in each piece");
-  const piece = await getPiece("maps", maps, [Math.floor(day / days), 0, 0], `map for the week of ${niceDate(dates[day - (day % days)])}`);
+  const piece = await getPiece("maps", maps, [Math.floor(day / days), 0, 0], `map from ${niceDate(dates[day - (day % days)])}, ${days} day${days > 1 ? "s" : ""}`);
+  const unpack = unpacker(maps);
   const [toDay, toRow, toColumn] = piece.stride;
-  return (ix, iy) => piece.data[(day % days) * toDay + iy * toRow + ix * toColumn];
+  return (ix, iy) => unpack(piece.data[(day % days) * toDay + iy * toRow + ix * toColumn]);
 }
 
 async function readSeries(ix, iy) {
   const [days, rows, columns] = series.chunks;
+  const unpack = unpacker(series);
   const values = new Float64Array(dates.length);
   for (let block = 0; block * days < dates.length; block++) {
-    const piece = await getPiece("series", series, [block, Math.floor(iy / rows), Math.floor(ix / columns)], "full record for one 10 km square");
+    const piece = await getPiece("series", series, [block, Math.floor(iy / rows), Math.floor(ix / columns)], `${Math.min(days, dates.length)} days for ${rows} × ${columns} grid cells`);
     const [toDay, toRow, toColumn] = piece.stride;
     const offset = (iy % rows) * toRow + (ix % columns) * toColumn;
-    for (let d = 0; d < days && block * days + d < dates.length; d++) values[block * days + d] = piece.data[offset + d * toDay];
+    for (let d = 0; d < days && block * days + d < dates.length; d++) values[block * days + d] = unpack(piece.data[offset + d * toDay]);
   }
   return values;
 }
@@ -120,7 +127,7 @@ function drawMap() {
   const sample = [];
   for (let iy = 0; iy < height; iy += 5) for (let ix = 0; ix < width; ix += 5) {
     const value = shownMap(ix, iy);
-    if (!isMissing(value, maps)) sample.push(value);
+    if (!Number.isNaN(value)) sample.push(value);
   }
   sample.sort((a, b) => a - b);
   // The scale stops at the 98th percentile, so one very wet spot does not wash out the rest.
@@ -131,7 +138,7 @@ function drawMap() {
     const iy = northFirst ? row : height - 1 - row;
     for (let ix = 0; ix < width; ix++) {
       const value = shownMap(ix, iy);
-      if (isMissing(value, maps)) continue; // sea stays transparent
+      if (Number.isNaN(value)) continue; // sea stays transparent
       const [r, g, b] = COLOURS[Math.max(0, Math.min(255, Math.round((value / top) * 255)))];
       image.data.set([r, g, b, 255], (row * width + ix) * 4);
     }
@@ -160,7 +167,7 @@ function drawChart() {
   const days = [];
   dates.forEach((ms, i) => { if (new Date(ms).getUTCFullYear() === year) days.push({ ms, i, value: place.values[i] }); });
   const here = `easting ${x[place.ix]}, northing ${y[place.iy]}`;
-  const valid = days.filter((d) => !isMissing(d.value, series));
+  const valid = days.filter((d) => !Number.isNaN(d.value));
   $("chart-hover").textContent = "";
   $("table").replaceChildren();
   $("chart-title").textContent = `Daily rainfall in ${year}`;
@@ -181,7 +188,7 @@ function drawChart() {
   days.forEach((d, n) => {
     const date = new Date(d.ms);
     if (date.getUTCDate() === 1) parts.push(`<text x="${across(n)}" y="${H - 8}">${date.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</text>`);
-    if (!isMissing(d.value, series)) parts.push(`<rect class="bar${d.i === shownDay ? " current" : ""}" x="${across(n)}" y="${up(d.value)}" width="${slot * 0.8}" height="${H - below - up(d.value)}"/>`);
+    if (!Number.isNaN(d.value)) parts.push(`<rect class="bar${d.i === shownDay ? " current" : ""}" x="${across(n)}" y="${up(d.value)}" width="${slot * 0.8}" height="${H - below - up(d.value)}"/>`);
   });
   $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily rainfall in ${year} at ${here}, in millimetres">${parts.join("")}</svg>`;
   const total = valid.reduce((sum, d) => sum + d.value, 0);
@@ -191,7 +198,7 @@ function drawChart() {
   svg.onpointermove = (event) => {
     const box = svg.getBoundingClientRect();
     const day = days[Math.floor((((event.clientX - box.left) / box.width) * W - left) / slot)];
-    $("chart-hover").textContent = day && !isMissing(day.value, series) ? `${niceDate(day.ms)}: ${day.value.toFixed(1)} mm` : summary;
+    $("chart-hover").textContent = day && !Number.isNaN(day.value) ? `${niceDate(day.ms)}: ${day.value.toFixed(1)} mm` : summary;
   };
   svg.onpointerleave = () => { $("chart-hover").textContent = summary; };
 
@@ -266,7 +273,7 @@ function connectControls() {
     const cell = shownMap && cellUnder(event);
     if (!cell) return;
     const value = shownMap(...cell);
-    $("map-hover").textContent = isMissing(value, maps) ? "No data here" : `${value.toFixed(1)} mm at easting ${x[cell[0]]}, northing ${y[cell[1]]}`;
+    $("map-hover").textContent = Number.isNaN(value) ? "No data here" : `${value.toFixed(1)} mm at easting ${x[cell[0]]}, northing ${y[cell[1]]}`;
   };
   $("place").onsubmit = (event) => {
     event.preventDefault();

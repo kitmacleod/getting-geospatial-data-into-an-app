@@ -1,4 +1,5 @@
 ---
+layout: default
 title: Getting geospatial data into an app
 ---
 
@@ -23,9 +24,9 @@ Then think about how the data is cut up. Pieces that make a map quick to load ma
 
 ## See it working
 
-[**UK daily rainfall**](apps/rainfall/) is a small application built with option 2. You pick a day to see a map, then click the map to see a year of rainfall at that place. It lists every piece of data your browser fetches.
+[**UK daily rainfall**](apps/rainfall/) is a small application built with option 2. You pick a day to see a map, then click the map to see a year of rainfall at that place. It lists every piece of data your browser fetches: about 0.2 MB for a map and 0.3 MB for a graph.
 
-It uses rainfall from [HadUK-Grid](https://catalogue.ceda.ac.uk/uuid/789b3065d74a4c948ab05d33556c86d0/), the Met Office's 1 km climate record for the UK. This guide uses the same dataset as its example throughout.
+It holds one year, 2024, of rainfall from [HadUK-Grid](https://catalogue.ceda.ac.uk/uuid/789b3065d74a4c948ab05d33556c86d0/), the Met Office's 1 km climate record for the UK. This guide uses the same dataset as its example throughout.
 
 ## Words you will meet
 
@@ -90,21 +91,22 @@ How the data is chunked usually matters more than the file format.
 
 ### Why maps and graphs need different chunks
 
-UKCEH has already made two public Zarr copies of [HadUK-Grid daily rainfall](https://github.com/NERC-CEH/fdri-gridded-notebooks), one for maps and one for graphs. The grid has 1,450 × 900 cells and 48,943 days. The first two rows below are those copies. The last two are smaller chunks that would suit a web page better.
+Each day of [HadUK-Grid](https://catalogue.ceda.ac.uk/uuid/789b3065d74a4c948ab05d33556c86d0/) rainfall is a grid of 1,450 × 900 cells. UKCEH has made [two public Zarr copies](https://github.com/NERC-CEH/fdri-gridded-notebooks) of the daily record from 1891 to 2024, one for maps and one for graphs. They were made for Python and R notebooks. The rainfall example uses smaller chunks, made for a web page.
 
-| Chunk (days × north × east) | Size of one chunk | To show one day's map | To graph one place, all years |
+| Copy | One chunk holds | Size of one chunk | Downloaded, after compression |
 | --- | --- | --- | --- |
-| Existing map copy: 7 × 1,450 × 900 | 73 MB | 73 MB | 511 GB |
-| Existing graph copy: 48,943 × 10 × 10 | 39 MB | 511 GB | 39 MB |
-| Smaller, for maps: 1 × 1,450 × 900 | 5.2 MB | 5.2 MB | 255 GB |
-| Smaller, for graphs: 4,096 × 10 × 10 | 1.6 MB | 21 GB | 20 MB |
+| Notebook, for maps | The whole UK for 7 days | 73 MB | 13 MB |
+| Notebook, for graphs | A 10 km square for all 134 years | 39 MB | 24 MB |
+| Web page, for maps | The whole UK for 1 day | 2.6 MB | About 0.2 MB |
+| Web page, for graphs | A 50 km square for 1 year | 1.8 MB | About 0.3 MB |
 
-These are calculated sizes before compression, so real downloads are smaller. The last two rows also store each number in 4 bytes, where the existing copies use 8. That halves the size and keeps about seven significant figures.
+The downloads are for the chunks we tested, and other days and places will differ. Three things stand out:
 
-Two things stand out:
-
-- **Using the wrong copy is hopeless.** Graphing one place from the map copy would mean reading the entire dataset.
+- **Using the wrong copy is hopeless.** To graph one place for all years from the notebook map copy, you would have to read the entire dataset, 511 GB before compression.
 - **Chunks that suit a notebook can be too big for a web page.** Waiting a few seconds is fine in Python. It feels broken on a phone.
+- **Rounding helps a lot.** The web page copy stores rainfall to the nearest 0.1 mm, which takes 2 bytes per value instead of 8. Decide how much precision your users need.
+
+The [script that made the web page copy](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/blob/main/scripts/make_rainfall_copy.py) is short, and you can adapt it.
 
 ### Starting from a folder of NetCDF files
 
@@ -139,7 +141,7 @@ Icechunk is free and open source. Earthmover, the company behind it, also sells 
 ## Making it fast enough
 
 - **Aim for chunks of 1 to 8 MB** before compression. NASA's tests suggest [8 MB or less](https://nasa-impact.github.io/zarr-visualization-report/approaches/tiling/recommendations.html) to draw a map tile within 0.3 seconds, and the Zarr developers suggest [at least 1 MB](https://zarr.readthedocs.io/en/stable/user-guide/performance/).
-- **Add zoomed-out copies** once a single full map is larger than about 16 MB, from the same NASA report. One HadUK-Grid map at 1 km is 5 MB, so it does not need them.
+- **Add zoomed-out copies** once a single full map is larger than about 16 MB, from the same NASA report. One HadUK-Grid map at 1 km is under 3 MB in the example, so it does not need them.
 - **Keep the time and position lists whole.** Splitting them into chunks slows down opening the dataset.
 - **Avoid millions of tiny files.** Zarr version 3 can pack many chunks into one file, a feature called sharding.
 - **Test on a phone** and on home broadband. Your institution's network will flatter you.
@@ -148,7 +150,7 @@ Icechunk is free and open source. Earthmover, the company behind it, also sells 
 
 ### Check these first
 
-- **Can a web page read the files?** Browsers block a web page from reading files on another site unless that site allows it. The setting is called CORS. Data that opens in Python can still fail in a web page, so test this early.
+- **Can a web page read the files?** Browsers block a web page from reading files on another site unless that site allows it. The setting is called CORS. Data that opens in Python can still fail in a web page. This happened with the notebook copies of HadUK-Grid: when we tested them in December 2026, they opened in Python but the browser refused to read them. Only the owner of the storage can change the setting, so test this early.
 - **Can part of a file be fetched?** Icechunk, PMTiles and COG need this. The setting is called range requests, and most object storage supports it.
 - **Are any passwords or keys in the web page?** Anyone can read them there. Private data needs option 3 or 4, or web links that expire.
 
@@ -163,7 +165,9 @@ The charge that surprises people is for data leaving the storage, called egress.
 | AWS Open Data programme | $0 to you | [Pays for storage and egress](https://aws.amazon.com/opendata/faqs/) if your dataset is accepted and open for any use |
 | Earthmover free plan | $0 within its limits | [10 GB of storage and 50 compute credits a month](https://docs.earthmover.io/changelog) |
 
-If you work in UK environmental science, ask JASMIN about its object storage first. [Source Cooperative](https://docs.source.coop/infrastructure) also hosts open data and allows web pages to read it, but ask about size limits.
+If you work in UK environmental science, ask JASMIN about its object storage first, and ask whether web pages will be allowed to read it. [Source Cooperative](https://docs.source.coop/infrastructure) also hosts open data and allows web pages to read it, but ask about size limits.
+
+For a small dataset, you can keep the data beside the web page. The rainfall example takes 82 MB and is designed to run on GitHub Pages, which is free for public projects and allows [sites up to 1 GB and about 100 GB of downloads a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 To estimate your own cost, multiply visits per month by the data each visit downloads. Option 2 sends numbers, which are usually larger than pictures.
 
