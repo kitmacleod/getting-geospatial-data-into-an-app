@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK daily rainfall</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>UK daily rainfall</h1>
+  <p>Pick a day to see the map, then click the map to see a year of rainfall at that place.</p>
+</header>
+
+<form id="controls">
+  <label for="date">Day</label>
+  <button type="button" id="previous" aria-label="Previous day">&#8592;</button>
+  <input type="date" id="date">
+  <button type="button" id="next" aria-label="Next day">&#8594;</button>
+</form>
+
+<p id="status" role="status">Starting…</p>
+
+<main>
+  <section aria-labelledby="map-title">
+    <h2 id="map-title">Rainfall map</h2>
+    <div id="map-frame">
+      <canvas id="map" role="img" aria-label="Map of daily rainfall over the UK"></canvas>
+      <div id="marker" hidden></div>
+    </div>
+    <div id="legend">
+      <span>0</span><canvas id="legend-bar" width="256" height="1"></canvas><span id="legend-max"></span>
+    </div>
+    <p id="map-hover">Move over the map to read values.</p>
+  </section>
+
+  <section aria-labelledby="chart-title">
+    <h2 id="chart-title">Rainfall at one place</h2>
+    <form id="place">
+      <label>Easting (m) <input id="easting" type="number" step="1000" value="325000"></label>
+      <label>Northing (m) <input id="northing" type="number" step="1000" value="673000"></label>
+      <button>Show this place</button>
+    </form>
+    <div id="chart"></div>
+    <p id="chart-hover"></p>
+    <details>
+      <summary>Monthly totals as a table</summary>
+      <table id="table"></table>
+    </details>
+  </section>
+
+  <section aria-labelledby="fetch-title">
+    <h2 id="fetch-title">What your browser fetched</h2>
+    <p>There is no server program behind this page. Your browser asks for pieces of the data directly.</p>
+    <table id="log">
+      <thead><tr><th>Request</th><th>Downloaded</th><th>Unpacked</th><th>Time</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Contains Met Office HadUK-Grid data, used under the
+  <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.
+  The copies read by this page were made and hosted by UKCEH for the
+  <a href="https://github.com/NERC-CEH/fdri-gridded-notebooks">FDRI gridded data notebooks</a>.
+  For the newest version, see the <a href="https://catalogue.ceda.ac.uk/uuid/789b3065d74a4c948ab05d33556c86d0/">CEDA catalogue</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
