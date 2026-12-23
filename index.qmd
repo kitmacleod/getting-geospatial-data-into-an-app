@@ -1,0 +1,65 @@
+---
+title: "Getting geospatial data into an app"
+description: "For scientists who have gridded data, such as climate records, model output or satellite images, and want other people to explore it."
+---
+
+## Why needed
+
+You have some data and you want people to look at it: colleagues, a project partner, or the public. If you send them the files, they have to download gigabytes, install software and write code before they see anything.
+
+An app removes those steps. They open a link, choose a place or a date, and see a map or a graph.
+
+This used to need an expert developer, because a program on a server had to do the work. Now the web browser can do much of it. For many projects, an app is a few files on a free website, with nothing to keep running.
+
+## Overview of options
+
+Start at the top. Only move on if your data or your users force you to.
+
+```{=html}
+<div class="choose">
+  <div class="choose-row">
+    <div class="q"><strong>Can the data be public?</strong><span class="note">Anyone with the link could copy it</span></div>
+    <div class="yes">If no</div>
+    <div class="q"><strong>Go straight to the server question</strong><span class="note">Something has to check who is asking</span></div>
+  </div>
+  <div class="down">If yes</div>
+  <div class="choose-row">
+    <div class="q"><strong>Can a laptop handle each view?</strong><span class="note">A few megabytes and simple sums, even if the full dataset is huge</span></div>
+    <div class="yes">If yes</div>
+    <a class="a first" href="browser-app.html"><strong>1. Browser app</strong><span class="note">The web page reads the data itself. Start here: it fits many projects.</span></a>
+  </div>
+  <div class="down">If no</div>
+  <div class="choose-row">
+    <div class="q"><strong>Would a finished map be enough?</strong><span class="note">People zoom and look, but do not need the numbers</span></div>
+    <div class="yes">If yes</div>
+    <a class="a" href="map-tiles.html"><strong>2. Map tiles</strong><span class="note">You draw the map in advance, as one file</span></a>
+  </div>
+  <div class="down">If no</div>
+  <div class="choose-row">
+    <div class="q"><strong>Can your team look after a server?</strong><span class="note">Updates and repairs, for as long as people use the app</span></div>
+    <div class="yes">If yes</div>
+    <a class="a" href="own-server.html"><strong>3. Your own server</strong><span class="note">A program you run answers each request</span></a>
+  </div>
+  <div class="down">If no</div>
+  <div class="choose-row">
+    <a class="a" href="hosting.html"><strong>4. Hosted by a company</strong><span class="note">They run the program for you</span></a>
+  </div>
+</div>
+```
+
+| Option | What people can do | What you look after | Usual cost |
+| --- | --- | --- | --- |
+| [**1. Browser app**](browser-app.qmd) | Explore maps and graphs, read values, change settings | Files | Free |
+| [**2. Map tiles**](map-tiles.qmd) | Zoom around a finished map | Files | Free or a few pounds a month |
+| [**3. Your own server**](own-server.qmd) | Anything you can program, including private data | A server and its software | Hosting, plus staff time |
+| [**4. Hosted by a company**](hosting.qmd) | The same as option 3, within the company's limits | Your code and data | Free for small apps, then monthly |
+
+Options 1 and 2 also need somewhere to put the files. The [hosting page](hosting.qmd#for-files-only) lists free places.
+
+## Before you build
+
+Answer these three questions first. They will save you the most time.
+
+1. **What is the one thing people will do?** Looking at a map, seeing a graph for a place, and downloading a subset need the data arranged differently. Pick one to start with.
+2. **How big is your data?** If the part you need is one file of up to about 20 MB, put it next to the web page and skip the rest. If it is bigger, see [Preparing your data](prepare.qmd).
+3. **Who will look after it in two years?** Files on a website usually keep working when left alone. A server needs someone to maintain it.

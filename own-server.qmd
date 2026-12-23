@@ -1,0 +1,44 @@
+---
+title: "3. Your own server"
+description: "A program you run answers each request."
+---
+
+::: {.summary}
+**Choose this if a browser app cannot do the job and your team can look after a server.** If nobody can, see [Hosted by a company](hosting.qmd).
+:::
+
+## When to use it
+
+- **The data is private,** so something must check who is asking.
+- **The calculation is too heavy** for someone's laptop, or needs a lot of data at once.
+- **You cannot change the data.** The chunks are too large for a browser, and you are not able to make a better copy.
+- **The grid is irregular,** as in many ocean models, and browser tools cannot draw it.
+- **People want to connect other software,** such as QGIS, using standard map services.
+
+A slow dataset is not a reason on its own. Try [preparing the data](prepare.qmd) first.
+
+## How it works
+
+The web page asks your server for a map or some numbers. The server reads the data, does the work and sends back a small answer. Only the server sees the full data.
+
+## Ways to build one
+
+| Tool | Good for | Notes |
+| --- | --- | --- |
+| **A Python or R dashboard**, such as Streamlit, Panel or Shiny | A first version, or a tool for a small group | You write only Python or R. Each user takes some of the server's memory. |
+| [**TiTiler**](https://developmentseed.org/titiler/) | Map images from satellite scenes and regular grids | Has ready-made packages and examples for Amazon's cloud |
+| [**Xpublish**](https://developmentseed.org/datacube-guide/latest/visualization/xpublish/overview.html) | Ocean and climate models on irregular grids | Can return numbers as well as pictures. Takes more work to set up. |
+
+TiTiler and Xpublish send answers to a web page, so you also need to build the page.
+
+## Limits
+
+- **It needs looking after.** Someone must install security updates and fix it when it stops.
+- **It costs money when nobody is using it,** unless you choose a host that switches it off between visits.
+- **It can slow down** when many people arrive at once.
+
+Keep the server in the same place as the data. If they are in different clouds, every request is slower and you may pay to move the data between them.
+
+## Further information
+
+- [Datacube Guide: TiTiler and Xpublish compared](https://developmentseed.org/datacube-guide/latest/visualization/ecosystem-comparison.html)

@@ -1,0 +1,51 @@
+---
+title: "2. Map tiles"
+description: "You draw the map in advance. People zoom and look."
+---
+
+::: {.summary}
+**Choose this for a finished map that is too detailed to send whole.** If people need values, or a choice of dates or colours, use a [browser app](browser-app.qmd).
+:::
+
+## When to use it
+
+Web maps are made of small square pictures called **tiles**. The page fetches only the tiles in view, so a very detailed map still loads quickly, even on a phone.
+
+| Use map tiles if | Use a browser app if |
+| --- | --- |
+| There is one map, or just a few | There are many dates or variables |
+| The colours are settled | People should be able to change the colours or range |
+| People only need to look | People want to click for a value or a graph |
+| The map covers a large area in fine detail, such as 10 m land cover | One whole map is a few megabytes |
+| The data rarely changes | The data is updated often |
+
+The [Datacube Guide](https://developmentseed.org/datacube-guide/latest/visualization/overview.html) advises against drawing tiles in advance for most work, because every change means drawing them all again. It makes an exception for a map that will not change.
+
+**You can use both.** Map tiles make a good detailed background, and a browser app can draw your data on top.
+
+## How it works
+
+[PMTiles](https://docs.protomaps.com/pmtiles/) packs every tile, at every zoom level, into one file. You put that file online. The map reads the parts it needs, so there is no server program.
+
+## Getting started
+
+1. **Colour your data.** Tiles are pictures, so turn your values into a red, green and blue image first, saved as a GeoTIFF.
+2. **Make the PMTiles file** with [rio-pmtiles](https://pypi.org/project/rio-pmtiles/). It converts the map projection for you, and suits files up to about 1 GB:
+
+    ```
+    rio pmtiles coloured-map.tif map.pmtiles
+    ```
+
+3. **Put it online** and show it with MapLibre, a free map library.
+4. **Add a legend.** The tiles do not contain one.
+
+## Limits
+
+- **No values.** Users see colours, not numbers.
+- **Every change means a new file.** You cannot edit part of a PMTiles file.
+- **File size on free hosts.** GitHub refuses files [over 100 MB](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github), and Cloudflare Pages refuses files [over 25 MB](https://developers.cloudflare.com/pages/platform/limits). For a bigger file, use [Cloudflare R2](hosting.qmd#for-larger-data).
+
+## Further information
+
+- [Creating PMTiles](https://docs.protomaps.com/pmtiles/create)
+- [Where to host PMTiles, and the settings each host needs](https://docs.protomaps.com/pmtiles/cloud-storage)
