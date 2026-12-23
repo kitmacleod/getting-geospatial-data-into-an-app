@@ -27,10 +27,10 @@ website:
             text: "1. Browser app"
           - href: map-tiles.qmd
             text: "2. Map tiles"
-          - href: own-server.qmd
-            text: "3. Your own server"
           - href: hosting.qmd
-            text: "4. Hosted by a company"
+            text: "3. Hosted by a company"
+          - href: own-server.qmd
+            text: "4. Your own server"
       - section: "Help with the details"
         contents:
           - href: prepare.qmd

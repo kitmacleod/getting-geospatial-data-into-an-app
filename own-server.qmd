@@ -1,15 +1,16 @@
 ---
-title: "3. Your own server"
-description: "A program you run answers each request."
+title: "4. Your own server"
+description: "You or your organisation run a program that answers each request."
 ---
 
 ::: {.summary}
-**Choose this if a browser app cannot do the job and your team can look after a server.** If nobody can, see [Hosted by a company](hosting.qmd).
+**Choose this if the app needs a program running, and a company cannot host it.** If you are still testing the idea, start with [a company](hosting.qmd), then [move it](hosting.qmd#moving-to-your-own-organisation).
 :::
 
 ## When to use it
 
-- **The data is private,** so something must check who is asking.
+- **The data is private** and may not leave your organisation.
+- **A proof of concept has worked,** and your organisation wants to run it for the long term.
 - **The calculation is too heavy** for someone's laptop, or needs a lot of data at once.
 - **You cannot change the data.** The chunks are too large for a browser, and you are not able to make a better copy.
 - **The grid is irregular,** as in many ocean models, and browser tools cannot draw it.

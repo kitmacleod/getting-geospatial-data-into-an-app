@@ -1,6 +1,6 @@
 """Make the small copy of HadUK-Grid daily rainfall that the example page reads.
 
-It takes one year from UKCEH's public copy and saves it twice, cut two ways:
+It takes one year from the public copy made for the FDRI gridded data notebooks and saves it twice, cut two ways:
   maps.zarr    one chunk per day, holding the whole UK
   series.zarr  one chunk per 50 km x 50 km square, holding the whole year
 

@@ -43,7 +43,7 @@ The [Datacube Guide](https://developmentseed.org/datacube-guide/latest/visualiza
 
 - **No values.** Users see colours, not numbers.
 - **Every change means a new file.** You cannot edit part of a PMTiles file.
-- **File size on free hosts.** GitHub refuses files [over 100 MB](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github), and Cloudflare Pages refuses files [over 25 MB](https://developers.cloudflare.com/pages/platform/limits). For a bigger file, use [Cloudflare R2](hosting.qmd#for-larger-data).
+- **File size on free hosts.** GitHub refuses files [over 100 MB](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github), and Cloudflare Pages refuses files [over 25 MB](https://developers.cloudflare.com/pages/platform/limits). For a bigger file, use [Cloudflare R2](hosting.qmd#where-to-put-larger-data).
 
 ## Further information
 

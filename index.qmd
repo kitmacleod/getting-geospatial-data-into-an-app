@@ -13,48 +13,50 @@ This used to need an expert developer, because a program on a server had to do t
 
 ## Overview of options
 
-Start at the top. Only move on if your data or your users force you to.
+Start at the top and follow the answers. Click any box to read more.
 
 ```{=html}
 <div class="choose">
   <div class="choose-row">
-    <div class="q"><strong>Can the data be public?</strong><span class="note">Anyone with the link could copy it</span></div>
+    <a class="q" href="hosting.html#private-data"><strong>Can the data be public?</strong><span class="note">Anyone with the link could copy it</span></a>
     <div class="yes">If no</div>
-    <div class="q"><strong>Go straight to the server question</strong><span class="note">Something has to check who is asking</span></div>
+    <a class="q" href="#company-question"><strong>Go straight to the last question</strong><span class="note">Something has to check who is asking</span></a>
   </div>
   <div class="down">If yes</div>
   <div class="choose-row">
-    <div class="q"><strong>Can a laptop handle each view?</strong><span class="note">A few megabytes and simple sums, even if the full dataset is huge</span></div>
+    <a class="q" href="browser-app.html#limits"><strong>Can a laptop handle each view?</strong><span class="note">A few megabytes and simple sums, even if the full dataset is huge</span></a>
     <div class="yes">If yes</div>
     <a class="a first" href="browser-app.html"><strong>1. Browser app</strong><span class="note">The web page reads the data itself. Start here: it fits many projects.</span></a>
   </div>
   <div class="down">If no</div>
   <div class="choose-row">
-    <div class="q"><strong>Would a finished map be enough?</strong><span class="note">People zoom and look, but do not need the numbers</span></div>
+    <a class="q" href="map-tiles.html#when-to-use-it"><strong>Would a finished map be enough?</strong><span class="note">People zoom and look, but do not need the numbers</span></a>
     <div class="yes">If yes</div>
     <a class="a" href="map-tiles.html"><strong>2. Map tiles</strong><span class="note">You draw the map in advance, as one file</span></a>
   </div>
   <div class="down">If no</div>
   <div class="choose-row">
-    <div class="q"><strong>Can your team look after a server?</strong><span class="note">Updates and repairs, for as long as people use the app</span></div>
+    <a class="q" id="company-question" href="hosting.html#before-you-choose"><strong>Can an outside company run it?</strong><span class="note">Your data is allowed there, and a free or paid plan is big enough</span></a>
     <div class="yes">If yes</div>
-    <a class="a" href="own-server.html"><strong>3. Your own server</strong><span class="note">A program you run answers each request</span></a>
+    <a class="a" href="hosting.html"><strong>3. Hosted by a company</strong><span class="note">They keep the program running. Good for a proof of concept.</span></a>
   </div>
   <div class="down">If no</div>
   <div class="choose-row">
-    <a class="a" href="hosting.html"><strong>4. Hosted by a company</strong><span class="note">They run the program for you</span></a>
+    <a class="a" href="own-server.html"><strong>4. Your own server</strong><span class="note">You or your organisation keep the program running</span></a>
   </div>
 </div>
 ```
 
-| Option | What people can do | What you look after | Usual cost |
-| --- | --- | --- | --- |
-| [**1. Browser app**](browser-app.qmd) | Explore maps and graphs, read values, change settings | Files | Free |
-| [**2. Map tiles**](map-tiles.qmd) | Zoom around a finished map | Files | Free or a few pounds a month |
-| [**3. Your own server**](own-server.qmd) | Anything you can program, including private data | A server and its software | Hosting, plus staff time |
-| [**4. Hosted by a company**](hosting.qmd) | The same as option 3, within the company's limits | Your code and data | Free for small apps, then monthly |
+| Option | What people can do | Getting started | Cost and upkeep |
+| -------------------- | -------------------------- | ---------------------------- | -------------------------- |
+| [**1. Browser app**](browser-app.qmd) | Explore maps and graphs, read values, change settings | **Medium.** Prepare the data, build a web page and upload both. | Usually free. Little to maintain. |
+| [**2. Map tiles**](map-tiles.qmd) | Zoom around a finished map | **Medium.** Colour and convert the map, then upload it. | Free or a few pounds a month. Little to maintain. |
+| [**3. Hosted by a company**](hosting.qmd) | Anything you can program, within the plan's limits | **Easy to medium.** Connect a Python or R script that you already have. | Free for small apps, then monthly. You maintain the code. |
+| [**4. Your own server**](own-server.qmd) | Anything you can program, including private data | **Hard.** Set up a server and keep it secure. | Hosting, plus staff time. You maintain everything. |
 
-Options 1 and 2 also need somewhere to put the files. The [hosting page](hosting.qmd#for-files-only) lists free places.
+**Need something to show people soon?** If you already have a Python or R script, option 3 is often the quickest. You can move it to your own organisation later.
+
+Options 1 and 2 also need somewhere to put the files. The hosting page lists [free places](hosting.qmd#for-files-only).
 
 ## Before you build
 
