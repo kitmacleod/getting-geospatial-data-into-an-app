@@ -68,3 +68,6 @@ main .table > tbody > tr { border-bottom: 1px solid $border-color; }
 pre, pre code { color: $body-color; }
 main pre { padding: .7rem 1rem; background: $code-bg; border-radius: 6px; }
 main div.sourceCode { border: 0; background: transparent; }
+
+/* Keep names in the first column of a table whole */
+main table.table td:first-child, main table.table th:first-child { min-width: 7rem; overflow-wrap: normal; word-break: normal; }
