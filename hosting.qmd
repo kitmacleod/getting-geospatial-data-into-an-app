@@ -1,58 +1,118 @@
 ---
-title: "4. Hosted by a company"
-description: "Somebody else keeps it running. Small apps are often free."
+title: "3. Hosted by a company"
+description: "Another company keeps your app online. Good for trying out an idea, and often free."
 ---
 
 ::: {.summary}
-**For most small apps, start with GitHub Pages.** It is free and works for a browser app or map tiles. If your app needs Python or R running on a server, start with Streamlit Community Cloud or Posit Connect Cloud.
+**Choose this to get a proof of concept in front of people quickly.** If it proves useful, you can [move it to your own organisation](#moving-to-your-own-organisation) later.
 :::
 
-The right host depends on whether your app is only files, or needs a program running.
+## Where to start
 
-## For files only
+| What you have | Start with |
+| --- | --- |
+| A [browser app](browser-app.qmd) or [map tiles](map-tiles.qmd) | **GitHub Pages**, or **Netlify Drop** if you do not use GitHub |
+| A Python script | **Streamlit Community Cloud** |
+| An R script, or a Shiny app | **Posit Connect Cloud** |
+| A marimo notebook to show colleagues | **molab** |
+| An idea, but no code | **ChatGPT Sites** |
+| Satellite images | **Earth Engine Apps** |
+| Data that is not public | Read [Private data](#private-data) first |
 
-Use these for a [browser app](browser-app.qmd) or [map tiles](map-tiles.qmd). GitHub Pages is the simplest place to start.
+## How the hosts compare
 
-| Host | Cost | Limits | Good for |
-| --- | --- | --- | --- |
-| **GitHub Pages** | Free for public projects | [1 GB for the site and about 100 GB of downloads a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Most projects. The code, data and app stay together, which helps others reproduce it. |
-| **Hugging Face static Space** | [Free](https://huggingface.co/docs/hub/en/spaces-overview) | [No fixed limit on public storage](https://huggingface.co/docs/hub/storage-limits), but it is not guaranteed | Data over 1 GB, or work linked to machine learning |
-| **Cloudflare Pages** | Free | [25 MB per file and 20,000 files](https://developers.cloudflare.com/pages/platform/limits) | An app whose data is stored in Cloudflare R2 |
-| **ChatGPT Sites** | Included in [paid ChatGPT plans](https://chatgpt.com/features/sites/) | A test version, with limits that vary by plan and region | Trying out an idea by describing it, with no code or hosting to set up |
+"Getting started" means how much you do before other people can open your app:
 
-ChatGPT Sites is new, and at launch it was [not available in the UK or EU](https://display.dev/blog/what-is-chatgpt-sites), so check your account. Keep your own copy of the code and data, so that you can move the app later.
+- **Easy:** sign up, then upload or paste.
+- **Medium:** put your code on GitHub, then connect it to the host.
+- **Hard:** package your program, and set up a cloud account with a bank card.
 
-## For apps that need Python or R running
+Every host here gives you a link to share. Within each table, the easiest is first.
 
-| Host | Cost | Limits | Good for |
-| --- | --- | --- | --- |
-| **Streamlit Community Cloud** | [Free](https://docs.streamlit.io/deploy/streamlit-community-cloud) | [Up to 2.7 GB of memory. Sleeps after 12 hours without visitors.](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) | A Python app for a small group |
-| **Posit Connect Cloud** | [Free from a public GitHub repository](https://docs.posit.co/connect-cloud/user/account/plans.html) | Shows a "Powered by" badge | Shiny apps in R or Python |
-| **Hugging Face Space** | [$9 a month](https://huggingface.co/pricing) | 16 GB of memory. Sleeps when unused. | Apps that need more memory |
-| **Google Cloud Run** | [Free for light use, then by usage](https://cloud.google.com/run/pricing) | Harder to set up. Charges for downloads. | TiTiler, Xpublish or your own program |
+### For files only
 
-**If your data is private,** do not assume that a free plan will protect it. Most free plans are meant for public apps. Ask your IT team first, and check who can open both the app and the files behind it.
+These suit a [browser app](browser-app.qmd) or [map tiles](map-tiles.qmd). The app never sleeps, because no program is running.
 
-Older guides say that Hugging Face Spaces are free for Python apps. Since July 2026, new ones [need a paid plan](https://huggingface.co/docs/hub/en/spaces-overview). Static Spaces are still free.
+| Host | Getting started | Cost | Watch out for |
+| -------------------- | ---------------------------- | ------------------ | ---------------------------------- |
+| [**Netlify Drop**](https://app.netlify.com/drop) | **Easy.** Drag a folder onto the page, then sign up to keep the site. | Free | [Up to 15 GB of downloads a month](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/). After that, [all your sites pause](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) until the next month. |
+| **Cloudflare Pages** | **Easy.** Drag a folder onto the page. | Free | [1,000 files if you drag them in, and 25 MB per file](https://developers.cloudflare.com/pages/platform/direct-upload/). Zarr data can have more files than that. |
+| **GitHub Pages** | **Medium.** Upload to GitHub, then switch on one setting. | Free for public projects | [1 GB for the site, and about 100 GB of downloads a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) |
+| **Hugging Face static Space** | **Medium.** Works in a similar way to GitHub. | [Free](https://huggingface.co/docs/hub/en/spaces-overview) | [Public storage has no fixed limit](https://huggingface.co/docs/hub/storage-limits), but it is not guaranteed |
 
-If a browser app will do, it avoids this list altogether. It never sleeps, and no monthly plan can run out.
+GitHub Pages takes a little longer to learn, but it keeps the code, data and app together. That makes the work easier to reproduce and to hand over.
 
-## For larger data
+### For apps that run Python or R
+
+| Host | Getting started | Cost | Watch out for |
+| -------------------- | ---------------------------- | ------------------ | ---------------------------------- |
+| **molab** | **Easy.** Write or upload a marimo notebook in your browser. | [Free](https://docs.marimo.io/guides/molab/) | Stops after 90 minutes without use. Anyone with the link can copy the notebook. Good for a demonstration, not a lasting app. |
+| **Streamlit Community Cloud** | **Medium.** Python only. | [Free](https://docs.streamlit.io/deploy/streamlit-community-cloud) | [Up to 2.7 GB of memory. Sleeps after 12 hours without visitors.](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) |
+| **Posit Connect Cloud** | **Medium.** Shiny, Streamlit, Dash and Bokeh. | [Free](https://docs.posit.co/connect-cloud/user/account/plans.html), then from [$19 a month](https://posit.co/blog/introducing-posit-connect-cloud-advanced-plan) | [Free apps are always public](https://docs.posit.co/connect-cloud/user/support/02-faqs.html), and have a monthly allowance |
+| **Hugging Face Space** | **Medium.** Gradio, or any program packaged with Docker. | [$9 a month](https://huggingface.co/pricing) | 16 GB of memory, the most in this table for a fixed price. Sleeps when unused. |
+| **Render** | **Medium.** Runs most kinds of program. | [Free](https://render.com/pricing), then from $7 a month | Only 512 MB of memory, which is tight for gridded data. [Sleeps after 15 minutes, and takes about a minute to wake.](https://render.com/docs/free) |
+| **Google Cloud Run** | **Hard.** Choose it for TiTiler or Xpublish. | [Free for light use, then by usage](https://cloud.google.com/run/pricing) | No fixed monthly price, so set a budget alert |
+
+Many older guides are out of date on two points:
+
+- **Hugging Face:** new Python apps [now generally need a paid plan](https://huggingface.co/docs/hub/en/spaces-overview). File-only sites are still free.
+- **shinyapps.io:** it is [moving to Posit Connect Cloud](https://docs.posit.co/shinyapps.io/guide/migration/) during 2027, so start there instead.
+
+### Describe it, and AI builds it
+
+| Host | Getting started | Cost | Watch out for |
+| -------------------- | ---------------------------- | ------------------ | ---------------------------------- |
+| **ChatGPT Sites** | **Easy.** Describe the app in a chat. | Part of a [paid ChatGPT plan](https://chatgpt.com/features/sites/) | A test version. From February 2027, [hosting over a monthly allowance costs extra](https://stacktr.ee/blog/what-is-chatgpt-sites). |
+| **Claude artifacts** | **Easy.** Describe the app in a chat. | Depends on [your plan](https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts) | The data has to be inside the page, so it must be small. Pages that read data from other websites cannot be shared by link. |
+
+ChatGPT Sites did not launch in the UK or EU. By August 2026 it was [reported to work in the UK](https://stacktr.ee/blog/what-is-chatgpt-sites), so check your own account.
+
+Check the numbers against your original data before you share anything built this way. Ask for a copy of the code too, so that you can move the app.
+
+### Made for geospatial data
+
+| Host | Getting started | Cost | Watch out for |
+| -------------------- | ---------------------------- | ------------------ | ---------------------------------- |
+| [**Earth Engine Apps**](https://developers.google.com/earth-engine/apps) | **Medium.** Write a script in the browser. Many satellite and climate datasets are already there. | [Free for research and teaching](https://earthengine.google.com/noncommercial) | An ongoing public service run by a government agency needs a paid licence. The app only runs on Google's system. |
+| [**Earthmover**](https://www.earthmover.io/blog/announcing-flux/) | **Medium.** Load your data as Zarr. It then provides maps and data for your own web page to use. | [Free up to 10 GB](https://docs.earthmover.io/changelog) | You still need to build the web page |
+
+## Private data
+
+Do not assume that a free plan will protect your data. Ask your IT team whether it may leave your organisation at all.
+
+- **Streamlit Community Cloud** allows [one private app](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app), and you choose who can open it.
+- **Posit Connect Cloud** has sign-in for named people only on its [$249 a month plan](https://posit.co/blog/introducing-posit-connect-cloud-advanced-plan).
+- **Files-only hosts** are for public data. Hiding the link is not protection.
+
+If none of these will do, choose [your own server](own-server.qmd).
+
+## Where to put larger data
 
 Once your data passes about 1 GB, store it separately from the app. The cost to watch is **egress**, a charge for data that people download.
 
 | Storage | Cost to store 100 GB for a month | Cost when people download 1 TB in a month |
 | --- | --- | --- |
 | **Cloudflare R2** | [About $1.70](https://developers.cloudflare.com/r2/pricing/), with the first 10 GB free | $0 |
-| **Amazon S3** | About $2.30 | [About $81](https://www.cloudflare.com/learning/cloud/what-is-aws-data-transfer-pricing/) |
+| **Amazon S3** | [About $2.30](https://www.cloudzero.com/blog/s3-pricing) | [About $81](https://www.cloudflare.com/learning/cloud/what-is-aws-data-transfer-pricing/) |
 | **AWS Open Data programme** | [$0 if accepted](https://aws.amazon.com/opendata/faqs/) | $0 |
 
-- **JASMIN** offers storage for UK environmental science. Ask whether web pages will be able to read your data.
+Two services are set up for research data:
+
 - **[Source Cooperative](https://docs.source.coop/infrastructure)** hosts open geospatial data, and already allows web pages to read it.
-- **[Earthmover](https://www.earthmover.io/blog/announcing-flux/)** stores gridded data and runs the map and data services for you. Its [free plan](https://docs.earthmover.io/changelog) includes 10 GB.
+- **JASMIN** offers storage for UK environmental science. Ask whether web pages will be able to read your data.
+
+## Moving to your own organisation
+
+Many projects start with a company, then move once people rely on the app. These choices make the move easier:
+
+- **Use tools that run anywhere.** Browser apps, map tiles, Streamlit and Shiny can all move to another host. Earth Engine Apps would need rewriting.
+- **Keep the code on GitHub,** with a list of the packages and versions it needs.
+- **Put the data's web address in one place in the code,** so that you can change it once.
+- **Talk to your IT team early.** Ask what they can host, and what they would need from you.
+- **Set a review date.** Decide then whether to move the app, pay for a bigger plan or close it.
 
 ## Before you choose
 
-- **Can you leave?** Free plans change. Keep the code and data somewhere you control.
-- **Is the data allowed there?** Check its licence, and your organisation's rules if it is not public.
 - **What happens at the limit?** Some hosts pause the app. Others send a bill. Set a spending limit if there is one.
+- **Is the data allowed there?** Check its licence and your organisation's rules.
+- **Will it be awake for your demonstration?** If the host puts apps to sleep, open yours a few minutes before.

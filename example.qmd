@@ -10,7 +10,7 @@ The rainfall comes from [HadUK-Grid](https://catalogue.ceda.ac.uk/uuid/789b3065d
 
 ## How the data was prepared
 
-UKCEH already publishes [two Zarr copies](https://github.com/NERC-CEH/fdri-gridded-notebooks) of the daily record from 1891 to 2024, made for Python and R notebooks. They could not be used directly, for two reasons:
+[Two public Zarr copies](https://github.com/NERC-CEH/fdri-gridded-notebooks) of the daily record from 1891 to 2024 already existed, made for Python and R notebooks. They could not be used directly, for two reasons:
 
 - **Browsers were not allowed to read them.** When we tested in December 2026, the storage did not have [CORS](prepare.qmd#check-that-a-web-page-can-read-it) switched on.
 - **The chunks were too big for a web page.** That is fine in a notebook, but slow on a phone.
