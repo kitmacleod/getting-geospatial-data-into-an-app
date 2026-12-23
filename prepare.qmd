@@ -1,0 +1,73 @@
+---
+title: "Preparing your data"
+description: "How the data is cut up usually matters more than the file format."
+---
+
+## Do you need to prepare it?
+
+If the part people need is one file of up to about 20 MB, no. Put it next to the web page. A year of monthly maps, or a daily record for a few hundred places, often fits.
+
+If it is bigger, the page has to fetch part of it. That is what this page is about.
+
+## Why maps and graphs need different chunks
+
+A **chunk** is the smallest piece that can be fetched. If one chunk holds a whole map for one day, a map needs one chunk, but a graph of a year needs 365.
+
+So decide what people will do most, and shape the chunks for that. If your app needs both a map and a graph, store the data twice. The [rainfall example](example.qmd) does this.
+
+Aim for chunks of **1 to 8 MB** before compression. NASA's tests suggest [8 MB or less](https://nasa-impact.github.io/zarr-visualization-report/approaches/tiling/recommendations.html) for quick maps, and the Zarr developers suggest [at least 1 MB](https://zarr.readthedocs.io/en/stable/user-guide/performance/).
+
+## Starting from a folder of NetCDF files
+
+You do not need to convert everything. Stop when it is fast enough.
+
+1. **Choose one variable** and one thing people will do with it.
+2. **Cut it down.** Keep only the years, area and precision people need. This often does more than any change of format.
+3. **Look at the chunks.** `ncdump -hs file.nc` lists them. Check an old file and a new one.
+4. **Save it as Zarr** with chunks of the right shape. Zarr stores each chunk separately, so a web page can fetch just the ones it needs.
+5. **Add zoomed-out copies** if one whole map is larger than [about 16 MB](https://nasa-impact.github.io/zarr-visualization-report/approaches/tiling/recommendations.html). These are called overviews or pyramids.
+
+### If you cannot make a copy
+
+[VirtualiZarr](https://virtualizarr.readthedocs.io/en/latest/explanation/faq.html) can index your NetCDF files, so that thousands of them open as one dataset. [Icechunk](https://icechunk.io/en/latest/arraylake/) stores the index. Check these first:
+
+- An index [cannot change the chunks](https://guide.cloudnativegeo.org/zarr/virtual-zarr.html). If they are the wrong shape, it will still be slow.
+- Every file must use the same chunks, compression and number type.
+- Files with different `scale_factor` or `add_offset` values can give wrong results with no error message.
+- Files compressed whole, such as `.nc.gz`, will not work.
+
+## Which format to use
+
+| Your data | Save it as |
+| --- | --- |
+| A grid with time, depth or several model runs | [Zarr](https://zarr.dev/) |
+| The same, but updated often | Zarr inside [Icechunk](https://icechunk.io/en/latest/arraylake/), so users never see half an update |
+| Separate satellite images | [Cloud-Optimized GeoTIFF](https://guide.cloudnativegeo.org/cookbooks/zarr-stac-report/data-producers) (COG) |
+| A finished map | [PMTiles](map-tiles.qmd) |
+
+## Check that a web page can read it
+
+Do this before you build anything. Browsers block a page from reading data on another website unless that site allows it. The setting is called **CORS**, and only the owner of the storage can change it.
+
+Data that opens in Python can still fail in a web page. To test it, open <https://example.com>, press F12 to open the browser's console, and run this with your own address:
+
+```js
+fetch("https://example.org/my-data.zarr/zarr.json")
+  .then(r => console.log(r.status))
+```
+
+If it prints `200`, web pages can read it. A message about CORS means they cannot. For older Zarr data, use `.zgroup` in place of `zarr.json`.
+
+If the data sits next to your app on the same website, you do not need this setting.
+
+## Do you need a STAC catalogue?
+
+[STAC](https://stacspec.org/) is a standard way to describe datasets so that people and programs can find them.
+
+- **Many satellite images or many separate datasets:** yes. The app searches the catalogue, then opens only what matches.
+- **One dataset:** not for the app. [One catalogue entry](https://guide.cloudnativegeo.org/cookbooks/zarr-stac-report/data-consumers) does help other people find it.
+
+## Further information
+
+- [Cloud-Optimized Geospatial Formats Guide](https://guide.cloudnativegeo.org/)
+- [FDRI gridded data notebooks](https://github.com/NERC-CEH/fdri-gridded-notebooks), for opening UK datasets in Python and R

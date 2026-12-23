@@ -1,0 +1,29 @@
+---
+title: "Example: UK rainfall"
+description: "A browser app that shows a map for any day of 2024, and a graph for any place."
+toc: false
+---
+
+[Open the app](apps/rainfall/index.html). It is a [browser app](browser-app.qmd) hosted free on GitHub Pages. At the bottom, it lists every piece of data your browser fetches.
+
+The rainfall comes from [HadUK-Grid](https://catalogue.ceda.ac.uk/uuid/789b3065d74a4c948ab05d33556c86d0/), the Met Office's 1 km climate record for the UK.
+
+## How the data was prepared
+
+UKCEH already publishes [two Zarr copies](https://github.com/NERC-CEH/fdri-gridded-notebooks) of the daily record from 1891 to 2024, made for Python and R notebooks. They could not be used directly, for two reasons:
+
+- **Browsers were not allowed to read them.** When we tested in December 2026, the storage did not have [CORS](prepare.qmd#check-that-a-web-page-can-read-it) switched on.
+- **The chunks were too big for a web page.** That is fine in a notebook, but slow on a phone.
+
+So a [short script](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/blob/main/scripts/make_rainfall_copy.py) made a smaller copy of one year. It rounds rainfall to 0.1 mm, and saves the data twice with different chunks.
+
+| To show | Notebook copy downloads | App's copy downloads |
+| --- | --- | --- |
+| A map for one day | 13 MB, holding 7 days | About 0.2 MB, holding 1 day |
+| A graph for one place | 24 MB, holding 134 years | About 0.3 MB, holding 1 year |
+
+The app's copy takes up 82 MB in all. Sizes vary a little by day and place.
+
+## Use it for your own data
+
+The [app's code](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/tree/main/apps/rainfall) is three short files. Prepare your data in the same two shapes, then change the addresses at the top of `app.js`.

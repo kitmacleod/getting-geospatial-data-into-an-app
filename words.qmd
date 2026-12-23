@@ -1,0 +1,46 @@
+---
+title: "Words explained"
+toc: false
+---
+
+Browser
+:   The program you use to visit websites, such as Chrome, Edge, Firefox or Safari.
+
+Chunk
+:   One of the pieces a dataset is cut into. It is the smallest amount that can be fetched.
+
+CORS
+:   A setting on a website that lets pages on other websites read its files.
+
+Egress
+:   Data that leaves a company's storage when people download it. Some companies charge for it.
+
+Host
+:   A company or service that puts your files or app online.
+
+Object storage
+:   Online storage where every file has its own web address. Amazon S3, Cloudflare R2 and JASMIN's object store are examples.
+
+PMTiles
+:   A single file holding all the tiles for a zoomable map.
+
+Repository
+:   A project folder on GitHub that keeps a history of every change.
+
+Server
+:   A computer that is always on, running a program that answers requests.
+
+Static site
+:   A website made only of files, with no program running behind it.
+
+STAC
+:   A standard way to describe datasets so that people and programs can find them.
+
+Tile
+:   A small square picture. Web maps are made of many tiles placed side by side.
+
+WebAssembly (Wasm)
+:   A way for browsers to run code written in languages such as Python and R.
+
+Zarr
+:   A format that stores a dataset as many separate chunks, so a program can fetch a few of them over the internet.

@@ -1,0 +1,58 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+  resources:
+    - apps
+    - assets/fonts
+
+website:
+  title: "Getting geospatial data into an app"
+  description: "A guide for scientists who have gridded data and want other people to explore it."
+  site-url: https://kitmacleod.github.io/getting-geospatial-data-into-an-app
+  repo-url: https://github.com/kitmacleod/getting-geospatial-data-into-an-app
+  favicon: assets/favicon.svg
+  page-navigation: true
+  search: true
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - href: index.qmd
+        text: Overview of options
+      - section: "The four options"
+        contents:
+          - href: browser-app.qmd
+            text: "1. Browser app"
+          - href: map-tiles.qmd
+            text: "2. Map tiles"
+          - href: own-server.qmd
+            text: "3. Your own server"
+          - href: hosting.qmd
+            text: "4. Hosted by a company"
+      - section: "Help with the details"
+        contents:
+          - href: prepare.qmd
+            text: Preparing your data
+          - href: example.qmd
+            text: "Example: UK rainfall"
+          - href: words.qmd
+            text: Words explained
+  page-footer:
+    left: "Prices and limits checked in December 2026."
+    right: "[Suggest a change](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/issues)"
+
+format:
+  html:
+    lang: en-GB
+    respect-user-color-scheme: true
+    theme:
+      light: [assets/light.scss, assets/site.scss]
+      dark: [assets/dark.scss, assets/site.scss]
+    css: assets/fonts.css
+    toc: true
+    toc-title: "On this page"
+    toc-depth: 2
+    code-copy: true
+    anchor-sections: true

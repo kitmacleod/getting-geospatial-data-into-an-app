@@ -1,0 +1,58 @@
+---
+title: "4. Hosted by a company"
+description: "Somebody else keeps it running. Small apps are often free."
+---
+
+::: {.summary}
+**For most small apps, start with GitHub Pages.** It is free and works for a browser app or map tiles. If your app needs Python or R running on a server, start with Streamlit Community Cloud or Posit Connect Cloud.
+:::
+
+The right host depends on whether your app is only files, or needs a program running.
+
+## For files only
+
+Use these for a [browser app](browser-app.qmd) or [map tiles](map-tiles.qmd). GitHub Pages is the simplest place to start.
+
+| Host | Cost | Limits | Good for |
+| --- | --- | --- | --- |
+| **GitHub Pages** | Free for public projects | [1 GB for the site and about 100 GB of downloads a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Most projects. The code, data and app stay together, which helps others reproduce it. |
+| **Hugging Face static Space** | [Free](https://huggingface.co/docs/hub/en/spaces-overview) | [No fixed limit on public storage](https://huggingface.co/docs/hub/storage-limits), but it is not guaranteed | Data over 1 GB, or work linked to machine learning |
+| **Cloudflare Pages** | Free | [25 MB per file and 20,000 files](https://developers.cloudflare.com/pages/platform/limits) | An app whose data is stored in Cloudflare R2 |
+| **ChatGPT Sites** | Included in [paid ChatGPT plans](https://chatgpt.com/features/sites/) | A test version, with limits that vary by plan and region | Trying out an idea by describing it, with no code or hosting to set up |
+
+ChatGPT Sites is new, and at launch it was [not available in the UK or EU](https://display.dev/blog/what-is-chatgpt-sites), so check your account. Keep your own copy of the code and data, so that you can move the app later.
+
+## For apps that need Python or R running
+
+| Host | Cost | Limits | Good for |
+| --- | --- | --- | --- |
+| **Streamlit Community Cloud** | [Free](https://docs.streamlit.io/deploy/streamlit-community-cloud) | [Up to 2.7 GB of memory. Sleeps after 12 hours without visitors.](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) | A Python app for a small group |
+| **Posit Connect Cloud** | [Free from a public GitHub repository](https://docs.posit.co/connect-cloud/user/account/plans.html) | Shows a "Powered by" badge | Shiny apps in R or Python |
+| **Hugging Face Space** | [$9 a month](https://huggingface.co/pricing) | 16 GB of memory. Sleeps when unused. | Apps that need more memory |
+| **Google Cloud Run** | [Free for light use, then by usage](https://cloud.google.com/run/pricing) | Harder to set up. Charges for downloads. | TiTiler, Xpublish or your own program |
+
+**If your data is private,** do not assume that a free plan will protect it. Most free plans are meant for public apps. Ask your IT team first, and check who can open both the app and the files behind it.
+
+Older guides say that Hugging Face Spaces are free for Python apps. Since July 2026, new ones [need a paid plan](https://huggingface.co/docs/hub/en/spaces-overview). Static Spaces are still free.
+
+If a browser app will do, it avoids this list altogether. It never sleeps, and no monthly plan can run out.
+
+## For larger data
+
+Once your data passes about 1 GB, store it separately from the app. The cost to watch is **egress**, a charge for data that people download.
+
+| Storage | Cost to store 100 GB for a month | Cost when people download 1 TB in a month |
+| --- | --- | --- |
+| **Cloudflare R2** | [About $1.70](https://developers.cloudflare.com/r2/pricing/), with the first 10 GB free | $0 |
+| **Amazon S3** | About $2.30 | [About $81](https://www.cloudflare.com/learning/cloud/what-is-aws-data-transfer-pricing/) |
+| **AWS Open Data programme** | [$0 if accepted](https://aws.amazon.com/opendata/faqs/) | $0 |
+
+- **JASMIN** offers storage for UK environmental science. Ask whether web pages will be able to read your data.
+- **[Source Cooperative](https://docs.source.coop/infrastructure)** hosts open geospatial data, and already allows web pages to read it.
+- **[Earthmover](https://www.earthmover.io/blog/announcing-flux/)** stores gridded data and runs the map and data services for you. Its [free plan](https://docs.earthmover.io/changelog) includes 10 GB.
+
+## Before you choose
+
+- **Can you leave?** Free plans change. Keep the code and data somewhere you control.
+- **Is the data allowed there?** Check its licence, and your organisation's rules if it is not public.
+- **What happens at the limit?** Some hosts pause the app. Others send a bill. Set a spending limit if there is one.

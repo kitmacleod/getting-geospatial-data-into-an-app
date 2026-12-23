@@ -1,0 +1,79 @@
+---
+title: "1. Browser app"
+description: "The web page reads the data itself. No server is needed."
+---
+
+::: {.summary}
+**Choose this first.** Everything happens on the user's own computer, so you only publish files. Move to another option if you meet one of the [limits](#limits).
+:::
+
+## When to use it
+
+- People want to explore: change the date, click a place, compare two maps.
+- The data can be public.
+- Each view needs only a few megabytes. The whole dataset can be far bigger, as long as the page can fetch a small part of it.
+
+## How it works
+
+1. You put the data online, cut into small pieces called **chunks**.
+2. Someone opens your page. It fetches only the chunks for the map or graph they asked for.
+3. Their browser does the sums and draws the result.
+
+If your data is small, there is no need to cut it up. The page can fetch the whole file.
+
+## Ways to build one
+
+You can build the page in JavaScript, or run Python or R inside the browser. The second is possible because of **WebAssembly** (Wasm), which lets browsers run code written in other languages.
+
+| Way | Good for | Trade-off |
+| --- | --- | --- |
+| **JavaScript**, with [zarrita.js](https://github.com/manzt/zarrita.js/) to read the data | A quick, polished app for the public | You need some JavaScript, or an AI assistant to write it |
+| **Python in the browser**, with [marimo](https://docs.marimo.io/guides/wasm/) | Turning a notebook into an app that others can open and change | Slower to start, because the browser downloads Python first |
+| **R or Python in the browser**, with [Shinylive](https://shiny.posit.co/py/get-started/shinylive.html) | Sharing a Shiny app without a server | The same slow start, and not every package works |
+| **A ready-made viewer**, such as [Browzarr](https://developmentseed.org/datacube-guide/latest/visualization/client-side-comparison.html) | Looking at a Zarr dataset without building anything | You cannot change much |
+
+If you know Python and want colleagues to check your method, start with marimo. If the public will use it, start with JavaScript.
+
+### Putting your data on a map
+
+zarrita.js reads numbers but does not draw them. You can colour one square for each grid cell, as the [rainfall example](example.qmd) does. To add streets and place names underneath, use a map tool that reads Zarr:
+
+- **zarr-layer** works with MapLibre and Mapbox maps.
+- **deck.gl-raster** works with deck.gl, and reads only version 3 of Zarr.
+- **GridLook** shows climate model output on its original grid.
+
+Most web maps use a projection called Web Mercator. Data on another grid, such as the British National Grid, has to be converted to line up. zarr-layer and deck.gl-raster can do this in the browser.
+
+## Limits
+
+| Limit | What it means for you |
+| --- | --- |
+| **Download size** | Browsers cope best with [requests under about 10 MB](https://nasa-impact.github.io/zarr-visualization-report/approaches/dynamic-client.html). Aim for less than 3 MB if people will use phones. |
+| **Memory** | Python in the browser has far less than your laptop. marimo's limit is [2 GB](https://docs.marimo.io/guides/wasm/). |
+| **Heavy calculations** | Python code cannot use several processors at once. Do long calculations beforehand and publish the results. |
+| **Packages** | [xarray, zarr, netCDF4, rasterio, cartopy and matplotlib all work](https://pyodide.org/en/stable/usage/packages-in-pyodide.html). Dask is not on the list. Check yours before you start. |
+| **Start-up time** | Python apps download [13 MB or more](https://shiny.posit.co/py/get-started/shinylive.html) on the first visit, plus packages such as matplotlib (11.5 MB). JavaScript apps start almost at once. |
+| **Permission to read the data** | If the data is on another website, that site must allow web pages to read it. The setting is called CORS. [Test this first](prepare.qmd#check-that-a-web-page-can-read-it). |
+| **No secrets** | Users can see all the code and data. Never put a password or key in the page. |
+
+## Share it, and let others reproduce it
+
+**To share it,** publish the files on a [free host](hosting.qmd#for-files-only) and send the link. Test the link on a phone, and in a private window where you are not signed in.
+
+**To let others reproduce it,** keep these together in a public GitHub repository:
+
+- the app's code
+- the script that prepared the data
+- the name, version and licence of the source dataset
+- the version numbers of the packages you used
+
+Then [connect the repository to Zenodo](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content), which saves a permanent copy and gives it a DOI you can cite.
+
+marimo goes a step further. Publish the notebook [in edit mode](https://docs.marimo.io/guides/exporting/webassembly_html/), and readers can change your code and rerun it in their browser, with nothing to install.
+
+## Further information
+
+- [Datacube Guide: browser map tools compared](https://developmentseed.org/datacube-guide/latest/visualization/client-side-comparison.html)
+- [CarbonPlan: drawing Zarr data on web maps](https://carbonplan.org/blog/zarr-layer-maps)
+- [marimo: publishing a notebook on GitHub Pages](https://docs.marimo.io/guides/publishing/github/)
+- [Pyodide: what Python can and cannot do in a browser](https://pyodide.org/en/stable/usage/wasm-constraints.html)

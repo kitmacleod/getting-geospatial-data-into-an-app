@@ -22,7 +22,7 @@ SOURCE = (
     "https://fdri-o.s3-ext.jc.rl.ac.uk/hadukgrid-rainfall-timechunk/"
     "hadukgrid_rainfall_week_chunks_all.zarr"
 )
-OUTPUT = Path(__file__).parent.parent / "docs/apps/rainfall/data"
+OUTPUT = Path(__file__).parent.parent / "apps/rainfall/data"
 MISSING = -32768
 X, Y = "projection_x_coordinate", "projection_y_coordinate"
 
