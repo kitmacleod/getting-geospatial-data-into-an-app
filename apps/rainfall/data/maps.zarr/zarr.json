@@ -1,0 +1,10 @@
+{
+  "attributes": {
+    "title": "HadUK-Grid daily rainfall for 2024, rounded to 0.1 mm",
+    "source": "https://fdri-o.s3-ext.jc.rl.ac.uk/hadukgrid-rainfall-timechunk/hadukgrid_rainfall_week_chunks_all.zarr",
+    "licence": "Open Government Licence v3.0",
+    "attribution": "Contains Met Office HadUK-Grid data"
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

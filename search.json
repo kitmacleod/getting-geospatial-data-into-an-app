@@ -1,0 +1,438 @@
+[
+  {
+    "objectID": "words.html",
+    "href": "words.html",
+    "title": "Words explained",
+    "section": "",
+    "text": "Browser\n\nThe program you use to visit websites, such as Chrome, Edge, Firefox or Safari.\n\nChunk\n\nOne of the pieces a dataset is cut into. It is the smallest amount that can be fetched.\n\nCORS\n\nA setting on a website that lets pages on other websites read its files.\n\nEgress\n\nData that leaves a company’s storage when people download it. Some companies charge for it.\n\nHost\n\nA company or service that puts your files or app online.\n\nObject storage\n\nOnline storage where every file has its own web address. Amazon S3, Cloudflare R2 and JASMIN’s object store are examples.\n\nPMTiles\n\nA single file holding all the tiles for a zoomable map.\n\nRepository\n\nA project folder on GitHub that keeps a history of every change.\n\nServer\n\nA computer that is always on, running a program that answers requests.\n\nStatic site\n\nA website made only of files, with no program running behind it.\n\nSTAC\n\nA standard way to describe datasets so that people and programs can find them.\n\nTile\n\nA small square picture. Web maps are made of many tiles placed side by side.\n\nWebAssembly (Wasm)\n\nA way for browsers to run code written in languages such as Python and R.\n\nZarr\n\nA format that stores a dataset as many separate chunks, so a program can fetch a few of them over the internet.",
+    "crumbs": [
+      "Help with the details",
+      "Words explained"
+    ]
+  },
+  {
+    "objectID": "own-server.html",
+    "href": "own-server.html",
+    "title": "3. Your own server",
+    "section": "",
+    "text": "Choose this if a browser app cannot do the job and your team can look after a server. If nobody can, see Hosted by a company.",
+    "crumbs": [
+      "The four options",
+      "3. Your own server"
+    ]
+  },
+  {
+    "objectID": "own-server.html#when-to-use-it",
+    "href": "own-server.html#when-to-use-it",
+    "title": "3. Your own server",
+    "section": "When to use it",
+    "text": "When to use it\n\nThe data is private, so something must check who is asking.\nThe calculation is too heavy for someone’s laptop, or needs a lot of data at once.\nYou cannot change the data. The chunks are too large for a browser, and you are not able to make a better copy.\nThe grid is irregular, as in many ocean models, and browser tools cannot draw it.\nPeople want to connect other software, such as QGIS, using standard map services.\n\nA slow dataset is not a reason on its own. Try preparing the data first.",
+    "crumbs": [
+      "The four options",
+      "3. Your own server"
+    ]
+  },
+  {
+    "objectID": "own-server.html#how-it-works",
+    "href": "own-server.html#how-it-works",
+    "title": "3. Your own server",
+    "section": "How it works",
+    "text": "How it works\nThe web page asks your server for a map or some numbers. The server reads the data, does the work and sends back a small answer. Only the server sees the full data.",
+    "crumbs": [
+      "The four options",
+      "3. Your own server"
+    ]
+  },
+  {
+    "objectID": "own-server.html#ways-to-build-one",
+    "href": "own-server.html#ways-to-build-one",
+    "title": "3. Your own server",
+    "section": "Ways to build one",
+    "text": "Ways to build one\n\n\n\nTool\nGood for\nNotes\n\n\n\n\nA Python or R dashboard, such as Streamlit, Panel or Shiny\nA first version, or a tool for a small group\nYou write only Python or R. Each user takes some of the server’s memory.\n\n\nTiTiler\nMap images from satellite scenes and regular grids\nHas ready-made packages and examples for Amazon’s cloud\n\n\nXpublish\nOcean and climate models on irregular grids\nCan return numbers as well as pictures. Takes more work to set up.\n\n\n\nTiTiler and Xpublish send answers to a web page, so you also need to build the page.",
+    "crumbs": [
+      "The four options",
+      "3. Your own server"
+    ]
+  },
+  {
+    "objectID": "own-server.html#limits",
+    "href": "own-server.html#limits",
+    "title": "3. Your own server",
+    "section": "Limits",
+    "text": "Limits\n\nIt needs looking after. Someone must install security updates and fix it when it stops.\nIt costs money when nobody is using it, unless you choose a host that switches it off between visits.\nIt can slow down when many people arrive at once.\n\nKeep the server in the same place as the data. If they are in different clouds, every request is slower and you may pay to move the data between them.",
+    "crumbs": [
+      "The four options",
+      "3. Your own server"
+    ]
+  },
+  {
+    "objectID": "own-server.html#further-information",
+    "href": "own-server.html#further-information",
+    "title": "3. Your own server",
+    "section": "Further information",
+    "text": "Further information\n\nDatacube Guide: TiTiler and Xpublish compared",
+    "crumbs": [
+      "The four options",
+      "3. Your own server"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Getting geospatial data into an app",
+    "section": "",
+    "text": "You have some data and you want people to look at it: colleagues, a project partner, or the public. If you send them the files, they have to download gigabytes, install software and write code before they see anything.\nAn app removes those steps. They open a link, choose a place or a date, and see a map or a graph.\nThis used to need an expert developer, because a program on a server had to do the work. Now the web browser can do much of it. For many projects, an app is a few files on a free website, with nothing to keep running.",
+    "crumbs": [
+      "Overview of options"
+    ]
+  },
+  {
+    "objectID": "index.html#why-needed",
+    "href": "index.html#why-needed",
+    "title": "Getting geospatial data into an app",
+    "section": "",
+    "text": "You have some data and you want people to look at it: colleagues, a project partner, or the public. If you send them the files, they have to download gigabytes, install software and write code before they see anything.\nAn app removes those steps. They open a link, choose a place or a date, and see a map or a graph.\nThis used to need an expert developer, because a program on a server had to do the work. Now the web browser can do much of it. For many projects, an app is a few files on a free website, with nothing to keep running.",
+    "crumbs": [
+      "Overview of options"
+    ]
+  },
+  {
+    "objectID": "index.html#overview-of-options",
+    "href": "index.html#overview-of-options",
+    "title": "Getting geospatial data into an app",
+    "section": "Overview of options",
+    "text": "Overview of options\nStart at the top. Only move on if your data or your users force you to.\n\n  \n    Can the data be public?Anyone with the link could copy it\n    If no\n    Go straight to the server questionSomething has to check who is asking\n  \n  If yes\n  \n    Can a laptop handle each view?A few megabytes and simple sums, even if the full dataset is huge\n    If yes\n    1. Browser appThe web page reads the data itself. Start here: it fits many projects.\n  \n  If no\n  \n    Would a finished map be enough?People zoom and look, but do not need the numbers\n    If yes\n    2. Map tilesYou draw the map in advance, as one file\n  \n  If no\n  \n    Can your team look after a server?Updates and repairs, for as long as people use the app\n    If yes\n    3. Your own serverA program you run answers each request\n  \n  If no\n  \n    4. Hosted by a companyThey run the program for you\n  \n\n\n\n\nOption\nWhat people can do\nWhat you look after\nUsual cost\n\n\n\n\n1. Browser app\nExplore maps and graphs, read values, change settings\nFiles\nFree\n\n\n2. Map tiles\nZoom around a finished map\nFiles\nFree or a few pounds a month\n\n\n3. Your own server\nAnything you can program, including private data\nA server and its software\nHosting, plus staff time\n\n\n4. Hosted by a company\nThe same as option 3, within the company’s limits\nYour code and data\nFree for small apps, then monthly\n\n\n\nOptions 1 and 2 also need somewhere to put the files. The hosting page lists free places.",
+    "crumbs": [
+      "Overview of options"
+    ]
+  },
+  {
+    "objectID": "index.html#before-you-build",
+    "href": "index.html#before-you-build",
+    "title": "Getting geospatial data into an app",
+    "section": "Before you build",
+    "text": "Before you build\nAnswer these three questions first. They will save you the most time.\n\nWhat is the one thing people will do? Looking at a map, seeing a graph for a place, and downloading a subset need the data arranged differently. Pick one to start with.\nHow big is your data? If the part you need is one file of up to about 20 MB, put it next to the web page and skip the rest. If it is bigger, see Preparing your data.\nWho will look after it in two years? Files on a website usually keep working when left alone. A server needs someone to maintain it.",
+    "crumbs": [
+      "Overview of options"
+    ]
+  },
+  {
+    "objectID": "example.html",
+    "href": "example.html",
+    "title": "Example: UK rainfall",
+    "section": "",
+    "text": "Open the app. It is a browser app hosted free on GitHub Pages. At the bottom, it lists every piece of data your browser fetches.\nThe rainfall comes from HadUK-Grid, the Met Office’s 1 km climate record for the UK.",
+    "crumbs": [
+      "Help with the details",
+      "Example: UK rainfall"
+    ]
+  },
+  {
+    "objectID": "example.html#how-the-data-was-prepared",
+    "href": "example.html#how-the-data-was-prepared",
+    "title": "Example: UK rainfall",
+    "section": "How the data was prepared",
+    "text": "How the data was prepared\nUKCEH already publishes two Zarr copies of the daily record from 1891 to 2024, made for Python and R notebooks. They could not be used directly, for two reasons:\n\nBrowsers were not allowed to read them. When we tested in December 2026, the storage did not have CORS switched on.\nThe chunks were too big for a web page. That is fine in a notebook, but slow on a phone.\n\nSo a short script made a smaller copy of one year. It rounds rainfall to 0.1 mm, and saves the data twice with different chunks.\n\n\n\n\n\n\n\n\nTo show\nNotebook copy downloads\nApp’s copy downloads\n\n\n\n\nA map for one day\n13 MB, holding 7 days\nAbout 0.2 MB, holding 1 day\n\n\nA graph for one place\n24 MB, holding 134 years\nAbout 0.3 MB, holding 1 year\n\n\n\nThe app’s copy takes up 82 MB in all. Sizes vary a little by day and place.",
+    "crumbs": [
+      "Help with the details",
+      "Example: UK rainfall"
+    ]
+  },
+  {
+    "objectID": "example.html#use-it-for-your-own-data",
+    "href": "example.html#use-it-for-your-own-data",
+    "title": "Example: UK rainfall",
+    "section": "Use it for your own data",
+    "text": "Use it for your own data\nThe app’s code is three short files. Prepare your data in the same two shapes, then change the addresses at the top of app.js.",
+    "crumbs": [
+      "Help with the details",
+      "Example: UK rainfall"
+    ]
+  },
+  {
+    "objectID": "browser-app.html",
+    "href": "browser-app.html",
+    "title": "1. Browser app",
+    "section": "",
+    "text": "Choose this first. Everything happens on the user’s own computer, so you only publish files. Move to another option if you meet one of the limits.",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "browser-app.html#when-to-use-it",
+    "href": "browser-app.html#when-to-use-it",
+    "title": "1. Browser app",
+    "section": "When to use it",
+    "text": "When to use it\n\nPeople want to explore: change the date, click a place, compare two maps.\nThe data can be public.\nEach view needs only a few megabytes. The whole dataset can be far bigger, as long as the page can fetch a small part of it.",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "browser-app.html#how-it-works",
+    "href": "browser-app.html#how-it-works",
+    "title": "1. Browser app",
+    "section": "How it works",
+    "text": "How it works\n\nYou put the data online, cut into small pieces called chunks.\nSomeone opens your page. It fetches only the chunks for the map or graph they asked for.\nTheir browser does the sums and draws the result.\n\nIf your data is small, there is no need to cut it up. The page can fetch the whole file.",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "browser-app.html#ways-to-build-one",
+    "href": "browser-app.html#ways-to-build-one",
+    "title": "1. Browser app",
+    "section": "Ways to build one",
+    "text": "Ways to build one\nYou can build the page in JavaScript, or run Python or R inside the browser. The second is possible because of WebAssembly (Wasm), which lets browsers run code written in other languages.\n\n\n\nWay\nGood for\nTrade-off\n\n\n\n\nJavaScript, with zarrita.js to read the data\nA quick, polished app for the public\nYou need some JavaScript, or an AI assistant to write it\n\n\nPython in the browser, with marimo\nTurning a notebook into an app that others can open and change\nSlower to start, because the browser downloads Python first\n\n\nR or Python in the browser, with Shinylive\nSharing a Shiny app without a server\nThe same slow start, and not every package works\n\n\nA ready-made viewer, such as Browzarr\nLooking at a Zarr dataset without building anything\nYou cannot change much\n\n\n\nIf you know Python and want colleagues to check your method, start with marimo. If the public will use it, start with JavaScript.\n\nPutting your data on a map\nzarrita.js reads numbers but does not draw them. You can colour one square for each grid cell, as the rainfall example does. To add streets and place names underneath, use a map tool that reads Zarr:\n\nzarr-layer works with MapLibre and Mapbox maps.\ndeck.gl-raster works with deck.gl, and reads only version 3 of Zarr.\nGridLook shows climate model output on its original grid.\n\nMost web maps use a projection called Web Mercator. Data on another grid, such as the British National Grid, has to be converted to line up. zarr-layer and deck.gl-raster can do this in the browser.",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "browser-app.html#limits",
+    "href": "browser-app.html#limits",
+    "title": "1. Browser app",
+    "section": "Limits",
+    "text": "Limits\n\n\n\nLimit\nWhat it means for you\n\n\n\n\nDownload size\nBrowsers cope best with requests under about 10 MB. Aim for less than 3 MB if people will use phones.\n\n\nMemory\nPython in the browser has far less than your laptop. marimo’s limit is 2 GB.\n\n\nHeavy calculations\nPython code cannot use several processors at once. Do long calculations beforehand and publish the results.\n\n\nPackages\nxarray, zarr, netCDF4, rasterio, cartopy and matplotlib all work. Dask is not on the list. Check yours before you start.\n\n\nStart-up time\nPython apps download 13 MB or more on the first visit, plus packages such as matplotlib (11.5 MB). JavaScript apps start almost at once.\n\n\nPermission to read the data\nIf the data is on another website, that site must allow web pages to read it. The setting is called CORS. Test this first.\n\n\nNo secrets\nUsers can see all the code and data. Never put a password or key in the page.",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "browser-app.html#share-it-and-let-others-reproduce-it",
+    "href": "browser-app.html#share-it-and-let-others-reproduce-it",
+    "title": "1. Browser app",
+    "section": "Share it, and let others reproduce it",
+    "text": "Share it, and let others reproduce it\nTo share it, publish the files on a free host and send the link. Test the link on a phone, and in a private window where you are not signed in.\nTo let others reproduce it, keep these together in a public GitHub repository:\n\nthe app’s code\nthe script that prepared the data\nthe name, version and licence of the source dataset\nthe version numbers of the packages you used\n\nThen connect the repository to Zenodo, which saves a permanent copy and gives it a DOI you can cite.\nmarimo goes a step further. Publish the notebook in edit mode, and readers can change your code and rerun it in their browser, with nothing to install.",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "browser-app.html#further-information",
+    "href": "browser-app.html#further-information",
+    "title": "1. Browser app",
+    "section": "Further information",
+    "text": "Further information\n\nDatacube Guide: browser map tools compared\nCarbonPlan: drawing Zarr data on web maps\nmarimo: publishing a notebook on GitHub Pages\nPyodide: what Python can and cannot do in a browser",
+    "crumbs": [
+      "The four options",
+      "1. Browser app"
+    ]
+  },
+  {
+    "objectID": "hosting.html",
+    "href": "hosting.html",
+    "title": "4. Hosted by a company",
+    "section": "",
+    "text": "For most small apps, start with GitHub Pages. It is free and works for a browser app or map tiles. If your app needs Python or R running on a server, start with Streamlit Community Cloud or Posit Connect Cloud.\nThe right host depends on whether your app is only files, or needs a program running.",
+    "crumbs": [
+      "The four options",
+      "4. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "hosting.html#for-files-only",
+    "href": "hosting.html#for-files-only",
+    "title": "4. Hosted by a company",
+    "section": "For files only",
+    "text": "For files only\nUse these for a browser app or map tiles. GitHub Pages is the simplest place to start.\n\n\n\nHost\nCost\nLimits\nGood for\n\n\n\n\nGitHub Pages\nFree for public projects\n1 GB for the site and about 100 GB of downloads a month\nMost projects. The code, data and app stay together, which helps others reproduce it.\n\n\nHugging Face static Space\nFree\nNo fixed limit on public storage, but it is not guaranteed\nData over 1 GB, or work linked to machine learning\n\n\nCloudflare Pages\nFree\n25 MB per file and 20,000 files\nAn app whose data is stored in Cloudflare R2\n\n\nChatGPT Sites\nIncluded in paid ChatGPT plans\nA test version, with limits that vary by plan and region\nTrying out an idea by describing it, with no code or hosting to set up\n\n\n\nChatGPT Sites is new, and at launch it was not available in the UK or EU, so check your account. Keep your own copy of the code and data, so that you can move the app later.",
+    "crumbs": [
+      "The four options",
+      "4. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "hosting.html#for-apps-that-need-python-or-r-running",
+    "href": "hosting.html#for-apps-that-need-python-or-r-running",
+    "title": "4. Hosted by a company",
+    "section": "For apps that need Python or R running",
+    "text": "For apps that need Python or R running\n\n\n\nHost\nCost\nLimits\nGood for\n\n\n\n\nStreamlit Community Cloud\nFree\nUp to 2.7 GB of memory. Sleeps after 12 hours without visitors.\nA Python app for a small group\n\n\nPosit Connect Cloud\nFree from a public GitHub repository\nShows a “Powered by” badge\nShiny apps in R or Python\n\n\nHugging Face Space\n$9 a month\n16 GB of memory. Sleeps when unused.\nApps that need more memory\n\n\nGoogle Cloud Run\nFree for light use, then by usage\nHarder to set up. Charges for downloads.\nTiTiler, Xpublish or your own program\n\n\n\nIf your data is private, do not assume that a free plan will protect it. Most free plans are meant for public apps. Ask your IT team first, and check who can open both the app and the files behind it.\nOlder guides say that Hugging Face Spaces are free for Python apps. Since July 2026, new ones need a paid plan. Static Spaces are still free.\nIf a browser app will do, it avoids this list altogether. It never sleeps, and no monthly plan can run out.",
+    "crumbs": [
+      "The four options",
+      "4. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "hosting.html#for-larger-data",
+    "href": "hosting.html#for-larger-data",
+    "title": "4. Hosted by a company",
+    "section": "For larger data",
+    "text": "For larger data\nOnce your data passes about 1 GB, store it separately from the app. The cost to watch is egress, a charge for data that people download.\n\n\n\nStorage\nCost to store 100 GB for a month\nCost when people download 1 TB in a month\n\n\n\n\nCloudflare R2\nAbout $1.70, with the first 10 GB free\n$0\n\n\nAmazon S3\nAbout $2.30\nAbout $81\n\n\nAWS Open Data programme\n$0 if accepted\n$0\n\n\n\n\nJASMIN offers storage for UK environmental science. Ask whether web pages will be able to read your data.\nSource Cooperative hosts open geospatial data, and already allows web pages to read it.\nEarthmover stores gridded data and runs the map and data services for you. Its free plan includes 10 GB.",
+    "crumbs": [
+      "The four options",
+      "4. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "hosting.html#before-you-choose",
+    "href": "hosting.html#before-you-choose",
+    "title": "4. Hosted by a company",
+    "section": "Before you choose",
+    "text": "Before you choose\n\nCan you leave? Free plans change. Keep the code and data somewhere you control.\nIs the data allowed there? Check its licence, and your organisation’s rules if it is not public.\nWhat happens at the limit? Some hosts pause the app. Others send a bill. Set a spending limit if there is one.",
+    "crumbs": [
+      "The four options",
+      "4. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "map-tiles.html",
+    "href": "map-tiles.html",
+    "title": "2. Map tiles",
+    "section": "",
+    "text": "Choose this for a finished map that is too detailed to send whole. If people need values, or a choice of dates or colours, use a browser app.",
+    "crumbs": [
+      "The four options",
+      "2. Map tiles"
+    ]
+  },
+  {
+    "objectID": "map-tiles.html#when-to-use-it",
+    "href": "map-tiles.html#when-to-use-it",
+    "title": "2. Map tiles",
+    "section": "When to use it",
+    "text": "When to use it\nWeb maps are made of small square pictures called tiles. The page fetches only the tiles in view, so a very detailed map still loads quickly, even on a phone.\n\n\n\n\n\n\n\nUse map tiles if\nUse a browser app if\n\n\n\n\nThere is one map, or just a few\nThere are many dates or variables\n\n\nThe colours are settled\nPeople should be able to change the colours or range\n\n\nPeople only need to look\nPeople want to click for a value or a graph\n\n\nThe map covers a large area in fine detail, such as 10 m land cover\nOne whole map is a few megabytes\n\n\nThe data rarely changes\nThe data is updated often\n\n\n\nThe Datacube Guide advises against drawing tiles in advance for most work, because every change means drawing them all again. It makes an exception for a map that will not change.\nYou can use both. Map tiles make a good detailed background, and a browser app can draw your data on top.",
+    "crumbs": [
+      "The four options",
+      "2. Map tiles"
+    ]
+  },
+  {
+    "objectID": "map-tiles.html#how-it-works",
+    "href": "map-tiles.html#how-it-works",
+    "title": "2. Map tiles",
+    "section": "How it works",
+    "text": "How it works\nPMTiles packs every tile, at every zoom level, into one file. You put that file online. The map reads the parts it needs, so there is no server program.",
+    "crumbs": [
+      "The four options",
+      "2. Map tiles"
+    ]
+  },
+  {
+    "objectID": "map-tiles.html#getting-started",
+    "href": "map-tiles.html#getting-started",
+    "title": "2. Map tiles",
+    "section": "Getting started",
+    "text": "Getting started\n\nColour your data. Tiles are pictures, so turn your values into a red, green and blue image first, saved as a GeoTIFF.\nMake the PMTiles file with rio-pmtiles. It converts the map projection for you, and suits files up to about 1 GB:\nrio pmtiles coloured-map.tif map.pmtiles\nPut it online and show it with MapLibre, a free map library.\nAdd a legend. The tiles do not contain one.",
+    "crumbs": [
+      "The four options",
+      "2. Map tiles"
+    ]
+  },
+  {
+    "objectID": "map-tiles.html#limits",
+    "href": "map-tiles.html#limits",
+    "title": "2. Map tiles",
+    "section": "Limits",
+    "text": "Limits\n\nNo values. Users see colours, not numbers.\nEvery change means a new file. You cannot edit part of a PMTiles file.\nFile size on free hosts. GitHub refuses files over 100 MB, and Cloudflare Pages refuses files over 25 MB. For a bigger file, use Cloudflare R2.",
+    "crumbs": [
+      "The four options",
+      "2. Map tiles"
+    ]
+  },
+  {
+    "objectID": "map-tiles.html#further-information",
+    "href": "map-tiles.html#further-information",
+    "title": "2. Map tiles",
+    "section": "Further information",
+    "text": "Further information\n\nCreating PMTiles\nWhere to host PMTiles, and the settings each host needs",
+    "crumbs": [
+      "The four options",
+      "2. Map tiles"
+    ]
+  },
+  {
+    "objectID": "prepare.html",
+    "href": "prepare.html",
+    "title": "Preparing your data",
+    "section": "",
+    "text": "If the part people need is one file of up to about 20 MB, no. Put it next to the web page. A year of monthly maps, or a daily record for a few hundred places, often fits.\nIf it is bigger, the page has to fetch part of it. That is what this page is about.",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#do-you-need-to-prepare-it",
+    "href": "prepare.html#do-you-need-to-prepare-it",
+    "title": "Preparing your data",
+    "section": "",
+    "text": "If the part people need is one file of up to about 20 MB, no. Put it next to the web page. A year of monthly maps, or a daily record for a few hundred places, often fits.\nIf it is bigger, the page has to fetch part of it. That is what this page is about.",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#why-maps-and-graphs-need-different-chunks",
+    "href": "prepare.html#why-maps-and-graphs-need-different-chunks",
+    "title": "Preparing your data",
+    "section": "Why maps and graphs need different chunks",
+    "text": "Why maps and graphs need different chunks\nA chunk is the smallest piece that can be fetched. If one chunk holds a whole map for one day, a map needs one chunk, but a graph of a year needs 365.\nSo decide what people will do most, and shape the chunks for that. If your app needs both a map and a graph, store the data twice. The rainfall example does this.\nAim for chunks of 1 to 8 MB before compression. NASA’s tests suggest 8 MB or less for quick maps, and the Zarr developers suggest at least 1 MB.",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#starting-from-a-folder-of-netcdf-files",
+    "href": "prepare.html#starting-from-a-folder-of-netcdf-files",
+    "title": "Preparing your data",
+    "section": "Starting from a folder of NetCDF files",
+    "text": "Starting from a folder of NetCDF files\nYou do not need to convert everything. Stop when it is fast enough.\n\nChoose one variable and one thing people will do with it.\nCut it down. Keep only the years, area and precision people need. This often does more than any change of format.\nLook at the chunks. ncdump -hs file.nc lists them. Check an old file and a new one.\nSave it as Zarr with chunks of the right shape. Zarr stores each chunk separately, so a web page can fetch just the ones it needs.\nAdd zoomed-out copies if one whole map is larger than about 16 MB. These are called overviews or pyramids.\n\n\nIf you cannot make a copy\nVirtualiZarr can index your NetCDF files, so that thousands of them open as one dataset. Icechunk stores the index. Check these first:\n\nAn index cannot change the chunks. If they are the wrong shape, it will still be slow.\nEvery file must use the same chunks, compression and number type.\nFiles with different scale_factor or add_offset values can give wrong results with no error message.\nFiles compressed whole, such as .nc.gz, will not work.",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#which-format-to-use",
+    "href": "prepare.html#which-format-to-use",
+    "title": "Preparing your data",
+    "section": "Which format to use",
+    "text": "Which format to use\n\n\n\nYour data\nSave it as\n\n\n\n\nA grid with time, depth or several model runs\nZarr\n\n\nThe same, but updated often\nZarr inside Icechunk, so users never see half an update\n\n\nSeparate satellite images\nCloud-Optimized GeoTIFF (COG)\n\n\nA finished map\nPMTiles",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#check-that-a-web-page-can-read-it",
+    "href": "prepare.html#check-that-a-web-page-can-read-it",
+    "title": "Preparing your data",
+    "section": "Check that a web page can read it",
+    "text": "Check that a web page can read it\nDo this before you build anything. Browsers block a page from reading data on another website unless that site allows it. The setting is called CORS, and only the owner of the storage can change it.\nData that opens in Python can still fail in a web page. To test it, open https://example.com, press F12 to open the browser’s console, and run this with your own address:\nfetch(\"https://example.org/my-data.zarr/zarr.json\")\n  .then(r =&gt; console.log(r.status))\nIf it prints 200, web pages can read it. A message about CORS means they cannot. For older Zarr data, use .zgroup in place of zarr.json.\nIf the data sits next to your app on the same website, you do not need this setting.",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#do-you-need-a-stac-catalogue",
+    "href": "prepare.html#do-you-need-a-stac-catalogue",
+    "title": "Preparing your data",
+    "section": "Do you need a STAC catalogue?",
+    "text": "Do you need a STAC catalogue?\nSTAC is a standard way to describe datasets so that people and programs can find them.\n\nMany satellite images or many separate datasets: yes. The app searches the catalogue, then opens only what matches.\nOne dataset: not for the app. One catalogue entry does help other people find it.",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  },
+  {
+    "objectID": "prepare.html#further-information",
+    "href": "prepare.html#further-information",
+    "title": "Preparing your data",
+    "section": "Further information",
+    "text": "Further information\n\nCloud-Optimized Geospatial Formats Guide\nFDRI gridded data notebooks, for opening UK datasets in Python and R",
+    "crumbs": [
+      "Help with the details",
+      "Preparing your data"
+    ]
+  }
+]

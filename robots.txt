@@ -1,0 +1,1 @@
+Sitemap: https://kitmacleod.github.io/getting-geospatial-data-into-an-app/sitemap.xml
