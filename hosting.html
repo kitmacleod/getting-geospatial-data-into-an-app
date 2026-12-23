@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Somebody else keeps it running. Small apps are often free.">
+<meta name="description" content="Another company keeps your app online. Good for trying out an idea, and often free.">
 
-<title>4. Hosted by a company – Getting geospatial data into an app</title>
+<title>3. Hosted by a company – Getting geospatial data into an app</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,8 +37,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./prepare.html" rel="next">
-<link href="./own-server.html" rel="prev">
+<link href="./own-server.html" rel="next">
+<link href="./map-tiles.html" rel="prev">
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8c3156f6da369c142a084e2a1e35f9b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5a4442dc1b94237c1094577c281e19c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -276,7 +276,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./hosting.html">4. Hosted by a company</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./hosting.html">3. Hosted by a company</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -330,14 +330,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./own-server.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Your own server</span></a>
+  <a href="./hosting.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Hosted by a company</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./hosting.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">4. Hosted by a company</span></a>
+  <a href="./own-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Your own server</span></a>
   </div>
 </li>
       </ul>
@@ -378,9 +378,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#for-files-only" id="toc-for-files-only" class="nav-link active" data-scroll-target="#for-files-only">For files only</a></li>
-  <li><a href="#for-apps-that-need-python-or-r-running" id="toc-for-apps-that-need-python-or-r-running" class="nav-link" data-scroll-target="#for-apps-that-need-python-or-r-running">For apps that need Python or R running</a></li>
-  <li><a href="#for-larger-data" id="toc-for-larger-data" class="nav-link" data-scroll-target="#for-larger-data">For larger data</a></li>
+  <li><a href="#where-to-start" id="toc-where-to-start" class="nav-link active" data-scroll-target="#where-to-start">Where to start</a></li>
+  <li><a href="#how-the-hosts-compare" id="toc-how-the-hosts-compare" class="nav-link" data-scroll-target="#how-the-hosts-compare">How the hosts compare</a></li>
+  <li><a href="#private-data" id="toc-private-data" class="nav-link" data-scroll-target="#private-data">Private data</a></li>
+  <li><a href="#where-to-put-larger-data" id="toc-where-to-put-larger-data" class="nav-link" data-scroll-target="#where-to-put-larger-data">Where to put larger data</a></li>
+  <li><a href="#moving-to-your-own-organisation" id="toc-moving-to-your-own-organisation" class="nav-link" data-scroll-target="#moving-to-your-own-organisation">Moving to your own organisation</a></li>
   <li><a href="#before-you-choose" id="toc-before-you-choose" class="nav-link" data-scroll-target="#before-you-choose">Before you choose</a></li>
   </ul>
 </nav>
@@ -389,14 +391,14 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./hosting.html">4. Hosted by a company</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./hosting.html">3. Hosted by a company</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">4. Hosted by a company</h1>
+<h1 class="title">3. Hosted by a company</h1>
 </div>
 
 <div>
   <div class="description">
-    Somebody else keeps it running. Small apps are often free.
+    Another company keeps your app online. Good for trying out an idea, and often free.
   </div>
 </div>
 
@@ -414,94 +416,224 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="summary">
-<p><strong>For most small apps, start with GitHub Pages.</strong> It is free and works for a browser app or map tiles. If your app needs Python or R running on a server, start with Streamlit Community Cloud or Posit Connect Cloud.</p>
+<p><strong>Choose this to get a proof of concept in front of people quickly.</strong> If it proves useful, you can <a href="#moving-to-your-own-organisation">move it to your own organisation</a> later.</p>
 </div>
-<p>The right host depends on whether your app is only files, or needs a program running.</p>
-<section id="for-files-only" class="level2">
-<h2 class="anchored" data-anchor-id="for-files-only">For files only</h2>
-<p>Use these for a <a href="./browser-app.html">browser app</a> or <a href="./map-tiles.html">map tiles</a>. GitHub Pages is the simplest place to start.</p>
+<section id="where-to-start" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-start">Where to start</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Host</th>
-<th>Cost</th>
-<th>Limits</th>
-<th>Good for</th>
+<th>What you have</th>
+<th>Start with</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td>A <a href="./browser-app.html">browser app</a> or <a href="./map-tiles.html">map tiles</a></td>
+<td><strong>GitHub Pages</strong>, or <strong>Netlify Drop</strong> if you do not use GitHub</td>
+</tr>
+<tr class="even">
+<td>A Python script</td>
+<td><strong>Streamlit Community Cloud</strong></td>
+</tr>
+<tr class="odd">
+<td>An R script, or a Shiny app</td>
+<td><strong>Posit Connect Cloud</strong></td>
+</tr>
+<tr class="even">
+<td>A marimo notebook to show colleagues</td>
+<td><strong>molab</strong></td>
+</tr>
+<tr class="odd">
+<td>An idea, but no code</td>
+<td><strong>ChatGPT Sites</strong></td>
+</tr>
+<tr class="even">
+<td>Satellite images</td>
+<td><strong>Earth Engine Apps</strong></td>
+</tr>
+<tr class="odd">
+<td>Data that is not public</td>
+<td>Read <a href="#private-data">Private data</a> first</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-the-hosts-compare" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-hosts-compare">How the hosts compare</h2>
+<p>“Getting started” means how much you do before other people can open your app:</p>
+<ul>
+<li><strong>Easy:</strong> sign up, then upload or paste.</li>
+<li><strong>Medium:</strong> put your code on GitHub, then connect it to the host.</li>
+<li><strong>Hard:</strong> package your program, and set up a cloud account with a bank card.</li>
+</ul>
+<p>Every host here gives you a link to share. Within each table, the easiest is first.</p>
+<section id="for-files-only" class="level3">
+<h3 class="anchored" data-anchor-id="for-files-only">For files only</h3>
+<p>These suit a <a href="./browser-app.html">browser app</a> or <a href="./map-tiles.html">map tiles</a>. The app never sleeps, because no program is running.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host</th>
+<th>Getting started</th>
+<th>Cost</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://app.netlify.com/drop"><strong>Netlify Drop</strong></a></td>
+<td><strong>Easy.</strong> Drag a folder onto the page, then sign up to keep the site.</td>
+<td>Free</td>
+<td><a href="https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/">Up to 15 GB of downloads a month</a>. After that, <a href="https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/">all your sites pause</a> until the next month.</td>
+</tr>
+<tr class="even">
+<td><strong>Cloudflare Pages</strong></td>
+<td><strong>Easy.</strong> Drag a folder onto the page.</td>
+<td>Free</td>
+<td><a href="https://developers.cloudflare.com/pages/platform/direct-upload/">1,000 files if you drag them in, and 25 MB per file</a>. Zarr data can have more files than that.</td>
+</tr>
+<tr class="odd">
 <td><strong>GitHub Pages</strong></td>
+<td><strong>Medium.</strong> Upload to GitHub, then switch on one setting.</td>
 <td>Free for public projects</td>
-<td><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">1 GB for the site and about 100 GB of downloads a month</a></td>
-<td>Most projects. The code, data and app stay together, which helps others reproduce it.</td>
+<td><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">1 GB for the site, and about 100 GB of downloads a month</a></td>
 </tr>
 <tr class="even">
 <td><strong>Hugging Face static Space</strong></td>
+<td><strong>Medium.</strong> Works in a similar way to GitHub.</td>
 <td><a href="https://huggingface.co/docs/hub/en/spaces-overview">Free</a></td>
-<td><a href="https://huggingface.co/docs/hub/storage-limits">No fixed limit on public storage</a>, but it is not guaranteed</td>
-<td>Data over 1 GB, or work linked to machine learning</td>
-</tr>
-<tr class="odd">
-<td><strong>Cloudflare Pages</strong></td>
-<td>Free</td>
-<td><a href="https://developers.cloudflare.com/pages/platform/limits">25 MB per file and 20,000 files</a></td>
-<td>An app whose data is stored in Cloudflare R2</td>
-</tr>
-<tr class="even">
-<td><strong>ChatGPT Sites</strong></td>
-<td>Included in <a href="https://chatgpt.com/features/sites/">paid ChatGPT plans</a></td>
-<td>A test version, with limits that vary by plan and region</td>
-<td>Trying out an idea by describing it, with no code or hosting to set up</td>
+<td><a href="https://huggingface.co/docs/hub/storage-limits">Public storage has no fixed limit</a>, but it is not guaranteed</td>
 </tr>
 </tbody>
 </table>
-<p>ChatGPT Sites is new, and at launch it was <a href="https://display.dev/blog/what-is-chatgpt-sites">not available in the UK or EU</a>, so check your account. Keep your own copy of the code and data, so that you can move the app later.</p>
+<p>GitHub Pages takes a little longer to learn, but it keeps the code, data and app together. That makes the work easier to reproduce and to hand over.</p>
 </section>
-<section id="for-apps-that-need-python-or-r-running" class="level2">
-<h2 class="anchored" data-anchor-id="for-apps-that-need-python-or-r-running">For apps that need Python or R running</h2>
+<section id="for-apps-that-run-python-or-r" class="level3">
+<h3 class="anchored" data-anchor-id="for-apps-that-run-python-or-r">For apps that run Python or R</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Host</th>
+<th>Getting started</th>
 <th>Cost</th>
-<th>Limits</th>
-<th>Good for</th>
+<th>Watch out for</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Streamlit Community Cloud</strong></td>
-<td><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud">Free</a></td>
-<td><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app">Up to 2.7 GB of memory. Sleeps after 12 hours without visitors.</a></td>
-<td>A Python app for a small group</td>
+<td><strong>molab</strong></td>
+<td><strong>Easy.</strong> Write or upload a marimo notebook in your browser.</td>
+<td><a href="https://docs.marimo.io/guides/molab/">Free</a></td>
+<td>Stops after 90 minutes without use. Anyone with the link can copy the notebook. Good for a demonstration, not a lasting app.</td>
 </tr>
 <tr class="even">
-<td><strong>Posit Connect Cloud</strong></td>
-<td><a href="https://docs.posit.co/connect-cloud/user/account/plans.html">Free from a public GitHub repository</a></td>
-<td>Shows a “Powered by” badge</td>
-<td>Shiny apps in R or Python</td>
+<td><strong>Streamlit Community Cloud</strong></td>
+<td><strong>Medium.</strong> Python only.</td>
+<td><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud">Free</a></td>
+<td><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app">Up to 2.7 GB of memory. Sleeps after 12 hours without visitors.</a></td>
 </tr>
 <tr class="odd">
+<td><strong>Posit Connect Cloud</strong></td>
+<td><strong>Medium.</strong> Shiny, Streamlit, Dash and Bokeh.</td>
+<td><a href="https://docs.posit.co/connect-cloud/user/account/plans.html">Free</a>, then from <a href="https://posit.co/blog/introducing-posit-connect-cloud-advanced-plan">$19 a month</a></td>
+<td><a href="https://docs.posit.co/connect-cloud/user/support/02-faqs.html">Free apps are always public</a>, and have a monthly allowance</td>
+</tr>
+<tr class="even">
 <td><strong>Hugging Face Space</strong></td>
+<td><strong>Medium.</strong> Gradio, or any program packaged with Docker.</td>
 <td><a href="https://huggingface.co/pricing">$9 a month</a></td>
-<td>16 GB of memory. Sleeps when unused.</td>
-<td>Apps that need more memory</td>
+<td>16 GB of memory, the most in this table for a fixed price. Sleeps when unused.</td>
+</tr>
+<tr class="odd">
+<td><strong>Render</strong></td>
+<td><strong>Medium.</strong> Runs most kinds of program.</td>
+<td><a href="https://render.com/pricing">Free</a>, then from $7 a month</td>
+<td>Only 512 MB of memory, which is tight for gridded data. <a href="https://render.com/docs/free">Sleeps after 15 minutes, and takes about a minute to wake.</a></td>
 </tr>
 <tr class="even">
 <td><strong>Google Cloud Run</strong></td>
+<td><strong>Hard.</strong> Choose it for TiTiler or Xpublish.</td>
 <td><a href="https://cloud.google.com/run/pricing">Free for light use, then by usage</a></td>
-<td>Harder to set up. Charges for downloads.</td>
-<td>TiTiler, Xpublish or your own program</td>
+<td>No fixed monthly price, so set a budget alert</td>
 </tr>
 </tbody>
 </table>
-<p><strong>If your data is private,</strong> do not assume that a free plan will protect it. Most free plans are meant for public apps. Ask your IT team first, and check who can open both the app and the files behind it.</p>
-<p>Older guides say that Hugging Face Spaces are free for Python apps. Since July 2026, new ones <a href="https://huggingface.co/docs/hub/en/spaces-overview">need a paid plan</a>. Static Spaces are still free.</p>
-<p>If a browser app will do, it avoids this list altogether. It never sleeps, and no monthly plan can run out.</p>
+<p>Many older guides are out of date on two points:</p>
+<ul>
+<li><strong>Hugging Face:</strong> new Python apps <a href="https://huggingface.co/docs/hub/en/spaces-overview">now generally need a paid plan</a>. File-only sites are still free.</li>
+<li><strong>shinyapps.io:</strong> it is <a href="https://docs.posit.co/shinyapps.io/guide/migration/">moving to Posit Connect Cloud</a> during 2027, so start there instead.</li>
+</ul>
 </section>
-<section id="for-larger-data" class="level2">
-<h2 class="anchored" data-anchor-id="for-larger-data">For larger data</h2>
+<section id="describe-it-and-ai-builds-it" class="level3">
+<h3 class="anchored" data-anchor-id="describe-it-and-ai-builds-it">Describe it, and AI builds it</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host</th>
+<th>Getting started</th>
+<th>Cost</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ChatGPT Sites</strong></td>
+<td><strong>Easy.</strong> Describe the app in a chat.</td>
+<td>Part of a <a href="https://chatgpt.com/features/sites/">paid ChatGPT plan</a></td>
+<td>A test version. From February 2027, <a href="https://stacktr.ee/blog/what-is-chatgpt-sites">hosting over a monthly allowance costs extra</a>.</td>
+</tr>
+<tr class="even">
+<td><strong>Claude artifacts</strong></td>
+<td><strong>Easy.</strong> Describe the app in a chat.</td>
+<td>Depends on <a href="https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts">your plan</a></td>
+<td>The data has to be inside the page, so it must be small. Pages that read data from other websites cannot be shared by link.</td>
+</tr>
+</tbody>
+</table>
+<p>ChatGPT Sites did not launch in the UK or EU. By August 2026 it was <a href="https://stacktr.ee/blog/what-is-chatgpt-sites">reported to work in the UK</a>, so check your own account.</p>
+<p>Check the numbers against your original data before you share anything built this way. Ask for a copy of the code too, so that you can move the app.</p>
+</section>
+<section id="made-for-geospatial-data" class="level3">
+<h3 class="anchored" data-anchor-id="made-for-geospatial-data">Made for geospatial data</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host</th>
+<th>Getting started</th>
+<th>Cost</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://developers.google.com/earth-engine/apps"><strong>Earth Engine Apps</strong></a></td>
+<td><strong>Medium.</strong> Write a script in the browser. Many satellite and climate datasets are already there.</td>
+<td><a href="https://earthengine.google.com/noncommercial">Free for research and teaching</a></td>
+<td>An ongoing public service run by a government agency needs a paid licence. The app only runs on Google’s system.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.earthmover.io/blog/announcing-flux/"><strong>Earthmover</strong></a></td>
+<td><strong>Medium.</strong> Load your data as Zarr. It then provides maps and data for your own web page to use.</td>
+<td><a href="https://docs.earthmover.io/changelog">Free up to 10 GB</a></td>
+<td>You still need to build the web page</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="private-data" class="level2">
+<h2 class="anchored" data-anchor-id="private-data">Private data</h2>
+<p>Do not assume that a free plan will protect your data. Ask your IT team whether it may leave your organisation at all.</p>
+<ul>
+<li><strong>Streamlit Community Cloud</strong> allows <a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app">one private app</a>, and you choose who can open it.</li>
+<li><strong>Posit Connect Cloud</strong> has sign-in for named people only on its <a href="https://posit.co/blog/introducing-posit-connect-cloud-advanced-plan">$249 a month plan</a>.</li>
+<li><strong>Files-only hosts</strong> are for public data. Hiding the link is not protection.</li>
+</ul>
+<p>If none of these will do, choose <a href="./own-server.html">your own server</a>.</p>
+</section>
+<section id="where-to-put-larger-data" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-put-larger-data">Where to put larger data</h2>
 <p>Once your data passes about 1 GB, store it separately from the app. The cost to watch is <strong>egress</strong>, a charge for data that people download.</p>
 <table class="caption-top table">
 <thead>
@@ -519,7 +651,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><strong>Amazon S3</strong></td>
-<td>About $2.30</td>
+<td><a href="https://www.cloudzero.com/blog/s3-pricing">About $2.30</a></td>
 <td><a href="https://www.cloudflare.com/learning/cloud/what-is-aws-data-transfer-pricing/">About $81</a></td>
 </tr>
 <tr class="odd">
@@ -529,18 +661,29 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>Two services are set up for research data:</p>
 <ul>
-<li><strong>JASMIN</strong> offers storage for UK environmental science. Ask whether web pages will be able to read your data.</li>
 <li><strong><a href="https://docs.source.coop/infrastructure">Source Cooperative</a></strong> hosts open geospatial data, and already allows web pages to read it.</li>
-<li><strong><a href="https://www.earthmover.io/blog/announcing-flux/">Earthmover</a></strong> stores gridded data and runs the map and data services for you. Its <a href="https://docs.earthmover.io/changelog">free plan</a> includes 10 GB.</li>
+<li><strong>JASMIN</strong> offers storage for UK environmental science. Ask whether web pages will be able to read your data.</li>
+</ul>
+</section>
+<section id="moving-to-your-own-organisation" class="level2">
+<h2 class="anchored" data-anchor-id="moving-to-your-own-organisation">Moving to your own organisation</h2>
+<p>Many projects start with a company, then move once people rely on the app. These choices make the move easier:</p>
+<ul>
+<li><strong>Use tools that run anywhere.</strong> Browser apps, map tiles, Streamlit and Shiny can all move to another host. Earth Engine Apps would need rewriting.</li>
+<li><strong>Keep the code on GitHub,</strong> with a list of the packages and versions it needs.</li>
+<li><strong>Put the data’s web address in one place in the code,</strong> so that you can change it once.</li>
+<li><strong>Talk to your IT team early.</strong> Ask what they can host, and what they would need from you.</li>
+<li><strong>Set a review date.</strong> Decide then whether to move the app, pay for a bigger plan or close it.</li>
 </ul>
 </section>
 <section id="before-you-choose" class="level2">
 <h2 class="anchored" data-anchor-id="before-you-choose">Before you choose</h2>
 <ul>
-<li><strong>Can you leave?</strong> Free plans change. Keep the code and data somewhere you control.</li>
-<li><strong>Is the data allowed there?</strong> Check its licence, and your organisation’s rules if it is not public.</li>
 <li><strong>What happens at the limit?</strong> Some hosts pause the app. Others send a bill. Set a spending limit if there is one.</li>
+<li><strong>Is the data allowed there?</strong> Check its licence and your organisation’s rules.</li>
+<li><strong>Will it be awake for your demonstration?</strong> If the host puts apps to sleep, open yours a few minutes before.</li>
 </ul>
 
 
@@ -1073,13 +1216,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./own-server.html" class="pagination-link" aria-label="3. Your own server">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3. Your own server</span>
+      <a href="./map-tiles.html" class="pagination-link" aria-label="2. Map tiles">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2. Map tiles</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./prepare.html" class="pagination-link" aria-label="Preparing your data">
-        <span class="nav-page-text">Preparing your data</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./own-server.html" class="pagination-link" aria-label="4. Your own server">
+        <span class="nav-page-text">4. Your own server</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

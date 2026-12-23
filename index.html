@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8c3156f6da369c142a084e2a1e35f9b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5a4442dc1b94237c1094577c281e19c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -329,14 +329,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./own-server.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Your own server</span></a>
+  <a href="./hosting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Hosted by a company</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./hosting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Hosted by a company</span></a>
+  <a href="./own-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Your own server</span></a>
   </div>
 </li>
       </ul>
@@ -419,34 +419,34 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="overview-of-options" class="level2">
 <h2 class="anchored" data-anchor-id="overview-of-options">Overview of options</h2>
-<p>Start at the top. Only move on if your data or your users force you to.</p>
+<p>Start at the top and follow the answers. Click any box to read more.</p>
 <div class="choose">
   <div class="choose-row">
-    <div class="q"><strong>Can the data be public?</strong><span class="note">Anyone with the link could copy it</span></div>
+    <a class="q" href="hosting.html#private-data"><strong>Can the data be public?</strong><span class="note">Anyone with the link could copy it</span></a>
     <div class="yes">If no</div>
-    <div class="q"><strong>Go straight to the server question</strong><span class="note">Something has to check who is asking</span></div>
+    <a class="q" href="#company-question"><strong>Go straight to the last question</strong><span class="note">Something has to check who is asking</span></a>
   </div>
   <div class="down">If yes</div>
   <div class="choose-row">
-    <div class="q"><strong>Can a laptop handle each view?</strong><span class="note">A few megabytes and simple sums, even if the full dataset is huge</span></div>
+    <a class="q" href="browser-app.html#limits"><strong>Can a laptop handle each view?</strong><span class="note">A few megabytes and simple sums, even if the full dataset is huge</span></a>
     <div class="yes">If yes</div>
     <a class="a first" href="browser-app.html"><strong>1. Browser app</strong><span class="note">The web page reads the data itself. Start here: it fits many projects.</span></a>
   </div>
   <div class="down">If no</div>
   <div class="choose-row">
-    <div class="q"><strong>Would a finished map be enough?</strong><span class="note">People zoom and look, but do not need the numbers</span></div>
+    <a class="q" href="map-tiles.html#when-to-use-it"><strong>Would a finished map be enough?</strong><span class="note">People zoom and look, but do not need the numbers</span></a>
     <div class="yes">If yes</div>
     <a class="a" href="map-tiles.html"><strong>2. Map tiles</strong><span class="note">You draw the map in advance, as one file</span></a>
   </div>
   <div class="down">If no</div>
   <div class="choose-row">
-    <div class="q"><strong>Can your team look after a server?</strong><span class="note">Updates and repairs, for as long as people use the app</span></div>
+    <a class="q" id="company-question" href="hosting.html#before-you-choose"><strong>Can an outside company run it?</strong><span class="note">Your data is allowed there, and a free or paid plan is big enough</span></a>
     <div class="yes">If yes</div>
-    <a class="a" href="own-server.html"><strong>3. Your own server</strong><span class="note">A program you run answers each request</span></a>
+    <a class="a" href="hosting.html"><strong>3. Hosted by a company</strong><span class="note">They keep the program running. Good for a proof of concept.</span></a>
   </div>
   <div class="down">If no</div>
   <div class="choose-row">
-    <a class="a" href="hosting.html"><strong>4. Hosted by a company</strong><span class="note">They run the program for you</span></a>
+    <a class="a" href="own-server.html"><strong>4. Your own server</strong><span class="note">You or your organisation keep the program running</span></a>
   </div>
 </div>
 <table class="caption-top table">
@@ -454,38 +454,39 @@ ul.task-list li input[type="checkbox"] {
 <tr class="header">
 <th>Option</th>
 <th>What people can do</th>
-<th>What you look after</th>
-<th>Usual cost</th>
+<th>Getting started</th>
+<th>Cost and upkeep</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><a href="./browser-app.html"><strong>1. Browser app</strong></a></td>
 <td>Explore maps and graphs, read values, change settings</td>
-<td>Files</td>
-<td>Free</td>
+<td><strong>Medium.</strong> Prepare the data, build a web page and upload both.</td>
+<td>Usually free. Little to maintain.</td>
 </tr>
 <tr class="even">
 <td><a href="./map-tiles.html"><strong>2. Map tiles</strong></a></td>
 <td>Zoom around a finished map</td>
-<td>Files</td>
-<td>Free or a few pounds a month</td>
+<td><strong>Medium.</strong> Colour and convert the map, then upload it.</td>
+<td>Free or a few pounds a month. Little to maintain.</td>
 </tr>
 <tr class="odd">
-<td><a href="./own-server.html"><strong>3. Your own server</strong></a></td>
-<td>Anything you can program, including private data</td>
-<td>A server and its software</td>
-<td>Hosting, plus staff time</td>
+<td><a href="./hosting.html"><strong>3. Hosted by a company</strong></a></td>
+<td>Anything you can program, within the plan’s limits</td>
+<td><strong>Easy to medium.</strong> Connect a Python or R script that you already have.</td>
+<td>Free for small apps, then monthly. You maintain the code.</td>
 </tr>
 <tr class="even">
-<td><a href="./hosting.html"><strong>4. Hosted by a company</strong></a></td>
-<td>The same as option 3, within the company’s limits</td>
-<td>Your code and data</td>
-<td>Free for small apps, then monthly</td>
+<td><a href="./own-server.html"><strong>4. Your own server</strong></a></td>
+<td>Anything you can program, including private data</td>
+<td><strong>Hard.</strong> Set up a server and keep it secure.</td>
+<td>Hosting, plus staff time. You maintain everything.</td>
 </tr>
 </tbody>
 </table>
-<p>Options 1 and 2 also need somewhere to put the files. The <a href="./hosting.html#for-files-only">hosting page</a> lists free places.</p>
+<p><strong>Need something to show people soon?</strong> If you already have a Python or R script, option 3 is often the quickest. You can move it to your own organisation later.</p>
+<p>Options 1 and 2 also need somewhere to put the files. The hosting page lists <a href="./hosting.html#for-files-only">free places</a>.</p>
 </section>
 <section id="before-you-build" class="level2">
 <h2 class="anchored" data-anchor-id="before-you-build">Before you build</h2>

@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A program you run answers each request.">
+<meta name="description" content="You or your organisation run a program that answers each request.">
 
-<title>3. Your own server – Getting geospatial data into an app</title>
+<title>4. Your own server – Getting geospatial data into an app</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,8 +37,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./hosting.html" rel="next">
-<link href="./map-tiles.html" rel="prev">
+<link href="./prepare.html" rel="next">
+<link href="./hosting.html" rel="prev">
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8c3156f6da369c142a084e2a1e35f9b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5a4442dc1b94237c1094577c281e19c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -276,7 +276,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./own-server.html">3. Your own server</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./own-server.html">4. Your own server</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -330,14 +330,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./own-server.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">3. Your own server</span></a>
+  <a href="./hosting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Hosted by a company</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./hosting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Hosted by a company</span></a>
+  <a href="./own-server.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4. Your own server</span></a>
   </div>
 </li>
       </ul>
@@ -390,14 +390,14 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./own-server.html">3. Your own server</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./browser-app.html">The four options</a></li><li class="breadcrumb-item"><a href="./own-server.html">4. Your own server</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">3. Your own server</h1>
+<h1 class="title">4. Your own server</h1>
 </div>
 
 <div>
   <div class="description">
-    A program you run answers each request.
+    You or your organisation run a program that answers each request.
   </div>
 </div>
 
@@ -415,12 +415,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="summary">
-<p><strong>Choose this if a browser app cannot do the job and your team can look after a server.</strong> If nobody can, see <a href="./hosting.html">Hosted by a company</a>.</p>
+<p><strong>Choose this if the app needs a program running, and a company cannot host it.</strong> If you are still testing the idea, start with <a href="./hosting.html">a company</a>, then <a href="./hosting.html#moving-to-your-own-organisation">move it</a>.</p>
 </div>
 <section id="when-to-use-it" class="level2">
 <h2 class="anchored" data-anchor-id="when-to-use-it">When to use it</h2>
 <ul>
-<li><strong>The data is private,</strong> so something must check who is asking.</li>
+<li><strong>The data is private</strong> and may not leave your organisation.</li>
+<li><strong>A proof of concept has worked,</strong> and your organisation wants to run it for the long term.</li>
 <li><strong>The calculation is too heavy</strong> for someone’s laptop, or needs a lot of data at once.</li>
 <li><strong>You cannot change the data.</strong> The chunks are too large for a browser, and you are not able to make a better copy.</li>
 <li><strong>The grid is irregular,</strong> as in many ocean models, and browser tools cannot draw it.</li>
@@ -1007,13 +1008,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./map-tiles.html" class="pagination-link" aria-label="2. Map tiles">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2. Map tiles</span>
+      <a href="./hosting.html" class="pagination-link" aria-label="3. Hosted by a company">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3. Hosted by a company</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./hosting.html" class="pagination-link" aria-label="4. Hosted by a company">
-        <span class="nav-page-text">4. Hosted by a company</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./prepare.html" class="pagination-link" aria-label="Preparing your data">
+        <span class="nav-page-text">Preparing your data</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

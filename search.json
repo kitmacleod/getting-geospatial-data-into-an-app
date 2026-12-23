@@ -13,67 +13,67 @@
   {
     "objectID": "own-server.html",
     "href": "own-server.html",
-    "title": "3. Your own server",
+    "title": "4. Your own server",
     "section": "",
-    "text": "Choose this if a browser app cannot do the job and your team can look after a server. If nobody can, see Hosted by a company.",
+    "text": "Choose this if the app needs a program running, and a company cannot host it. If you are still testing the idea, start with a company, then move it.",
     "crumbs": [
       "The four options",
-      "3. Your own server"
+      "4. Your own server"
     ]
   },
   {
     "objectID": "own-server.html#when-to-use-it",
     "href": "own-server.html#when-to-use-it",
-    "title": "3. Your own server",
+    "title": "4. Your own server",
     "section": "When to use it",
-    "text": "When to use it\n\nThe data is private, so something must check who is asking.\nThe calculation is too heavy for someone’s laptop, or needs a lot of data at once.\nYou cannot change the data. The chunks are too large for a browser, and you are not able to make a better copy.\nThe grid is irregular, as in many ocean models, and browser tools cannot draw it.\nPeople want to connect other software, such as QGIS, using standard map services.\n\nA slow dataset is not a reason on its own. Try preparing the data first.",
+    "text": "When to use it\n\nThe data is private and may not leave your organisation.\nA proof of concept has worked, and your organisation wants to run it for the long term.\nThe calculation is too heavy for someone’s laptop, or needs a lot of data at once.\nYou cannot change the data. The chunks are too large for a browser, and you are not able to make a better copy.\nThe grid is irregular, as in many ocean models, and browser tools cannot draw it.\nPeople want to connect other software, such as QGIS, using standard map services.\n\nA slow dataset is not a reason on its own. Try preparing the data first.",
     "crumbs": [
       "The four options",
-      "3. Your own server"
+      "4. Your own server"
     ]
   },
   {
     "objectID": "own-server.html#how-it-works",
     "href": "own-server.html#how-it-works",
-    "title": "3. Your own server",
+    "title": "4. Your own server",
     "section": "How it works",
     "text": "How it works\nThe web page asks your server for a map or some numbers. The server reads the data, does the work and sends back a small answer. Only the server sees the full data.",
     "crumbs": [
       "The four options",
-      "3. Your own server"
+      "4. Your own server"
     ]
   },
   {
     "objectID": "own-server.html#ways-to-build-one",
     "href": "own-server.html#ways-to-build-one",
-    "title": "3. Your own server",
+    "title": "4. Your own server",
     "section": "Ways to build one",
     "text": "Ways to build one\n\n\n\nTool\nGood for\nNotes\n\n\n\n\nA Python or R dashboard, such as Streamlit, Panel or Shiny\nA first version, or a tool for a small group\nYou write only Python or R. Each user takes some of the server’s memory.\n\n\nTiTiler\nMap images from satellite scenes and regular grids\nHas ready-made packages and examples for Amazon’s cloud\n\n\nXpublish\nOcean and climate models on irregular grids\nCan return numbers as well as pictures. Takes more work to set up.\n\n\n\nTiTiler and Xpublish send answers to a web page, so you also need to build the page.",
     "crumbs": [
       "The four options",
-      "3. Your own server"
+      "4. Your own server"
     ]
   },
   {
     "objectID": "own-server.html#limits",
     "href": "own-server.html#limits",
-    "title": "3. Your own server",
+    "title": "4. Your own server",
     "section": "Limits",
     "text": "Limits\n\nIt needs looking after. Someone must install security updates and fix it when it stops.\nIt costs money when nobody is using it, unless you choose a host that switches it off between visits.\nIt can slow down when many people arrive at once.\n\nKeep the server in the same place as the data. If they are in different clouds, every request is slower and you may pay to move the data between them.",
     "crumbs": [
       "The four options",
-      "3. Your own server"
+      "4. Your own server"
     ]
   },
   {
     "objectID": "own-server.html#further-information",
     "href": "own-server.html#further-information",
-    "title": "3. Your own server",
+    "title": "4. Your own server",
     "section": "Further information",
     "text": "Further information\n\nDatacube Guide: TiTiler and Xpublish compared",
     "crumbs": [
       "The four options",
-      "3. Your own server"
+      "4. Your own server"
     ]
   },
   {
@@ -101,7 +101,7 @@
     "href": "index.html#overview-of-options",
     "title": "Getting geospatial data into an app",
     "section": "Overview of options",
-    "text": "Overview of options\nStart at the top. Only move on if your data or your users force you to.\n\n  \n    Can the data be public?Anyone with the link could copy it\n    If no\n    Go straight to the server questionSomething has to check who is asking\n  \n  If yes\n  \n    Can a laptop handle each view?A few megabytes and simple sums, even if the full dataset is huge\n    If yes\n    1. Browser appThe web page reads the data itself. Start here: it fits many projects.\n  \n  If no\n  \n    Would a finished map be enough?People zoom and look, but do not need the numbers\n    If yes\n    2. Map tilesYou draw the map in advance, as one file\n  \n  If no\n  \n    Can your team look after a server?Updates and repairs, for as long as people use the app\n    If yes\n    3. Your own serverA program you run answers each request\n  \n  If no\n  \n    4. Hosted by a companyThey run the program for you\n  \n\n\n\n\nOption\nWhat people can do\nWhat you look after\nUsual cost\n\n\n\n\n1. Browser app\nExplore maps and graphs, read values, change settings\nFiles\nFree\n\n\n2. Map tiles\nZoom around a finished map\nFiles\nFree or a few pounds a month\n\n\n3. Your own server\nAnything you can program, including private data\nA server and its software\nHosting, plus staff time\n\n\n4. Hosted by a company\nThe same as option 3, within the company’s limits\nYour code and data\nFree for small apps, then monthly\n\n\n\nOptions 1 and 2 also need somewhere to put the files. The hosting page lists free places.",
+    "text": "Overview of options\nStart at the top and follow the answers. Click any box to read more.\n\n  \n    Can the data be public?Anyone with the link could copy it\n    If no\n    Go straight to the last questionSomething has to check who is asking\n  \n  If yes\n  \n    Can a laptop handle each view?A few megabytes and simple sums, even if the full dataset is huge\n    If yes\n    1. Browser appThe web page reads the data itself. Start here: it fits many projects.\n  \n  If no\n  \n    Would a finished map be enough?People zoom and look, but do not need the numbers\n    If yes\n    2. Map tilesYou draw the map in advance, as one file\n  \n  If no\n  \n    Can an outside company run it?Your data is allowed there, and a free or paid plan is big enough\n    If yes\n    3. Hosted by a companyThey keep the program running. Good for a proof of concept.\n  \n  If no\n  \n    4. Your own serverYou or your organisation keep the program running\n  \n\n\n\n\nOption\nWhat people can do\nGetting started\nCost and upkeep\n\n\n\n\n1. Browser app\nExplore maps and graphs, read values, change settings\nMedium. Prepare the data, build a web page and upload both.\nUsually free. Little to maintain.\n\n\n2. Map tiles\nZoom around a finished map\nMedium. Colour and convert the map, then upload it.\nFree or a few pounds a month. Little to maintain.\n\n\n3. Hosted by a company\nAnything you can program, within the plan’s limits\nEasy to medium. Connect a Python or R script that you already have.\nFree for small apps, then monthly. You maintain the code.\n\n\n4. Your own server\nAnything you can program, including private data\nHard. Set up a server and keep it secure.\nHosting, plus staff time. You maintain everything.\n\n\n\nNeed something to show people soon? If you already have a Python or R script, option 3 is often the quickest. You can move it to your own organisation later.\nOptions 1 and 2 also need somewhere to put the files. The hosting page lists free places.",
     "crumbs": [
       "Overview of options"
     ]
@@ -132,7 +132,7 @@
     "href": "example.html#how-the-data-was-prepared",
     "title": "Example: UK rainfall",
     "section": "How the data was prepared",
-    "text": "How the data was prepared\nUKCEH already publishes two Zarr copies of the daily record from 1891 to 2024, made for Python and R notebooks. They could not be used directly, for two reasons:\n\nBrowsers were not allowed to read them. When we tested in December 2026, the storage did not have CORS switched on.\nThe chunks were too big for a web page. That is fine in a notebook, but slow on a phone.\n\nSo a short script made a smaller copy of one year. It rounds rainfall to 0.1 mm, and saves the data twice with different chunks.\n\n\n\n\n\n\n\n\nTo show\nNotebook copy downloads\nApp’s copy downloads\n\n\n\n\nA map for one day\n13 MB, holding 7 days\nAbout 0.2 MB, holding 1 day\n\n\nA graph for one place\n24 MB, holding 134 years\nAbout 0.3 MB, holding 1 year\n\n\n\nThe app’s copy takes up 82 MB in all. Sizes vary a little by day and place.",
+    "text": "How the data was prepared\nTwo public Zarr copies of the daily record from 1891 to 2024 already existed, made for Python and R notebooks. They could not be used directly, for two reasons:\n\nBrowsers were not allowed to read them. When we tested in December 2026, the storage did not have CORS switched on.\nThe chunks were too big for a web page. That is fine in a notebook, but slow on a phone.\n\nSo a short script made a smaller copy of one year. It rounds rainfall to 0.1 mm, and saves the data twice with different chunks.\n\n\n\n\n\n\n\n\nTo show\nNotebook copy downloads\nApp’s copy downloads\n\n\n\n\nA map for one day\n13 MB, holding 7 days\nAbout 0.2 MB, holding 1 day\n\n\nA graph for one place\n24 MB, holding 134 years\nAbout 0.3 MB, holding 1 year\n\n\n\nThe app’s copy takes up 82 MB in all. Sizes vary a little by day and place.",
     "crumbs": [
       "Help with the details",
       "Example: UK rainfall"
@@ -229,56 +229,78 @@
   {
     "objectID": "hosting.html",
     "href": "hosting.html",
-    "title": "4. Hosted by a company",
+    "title": "3. Hosted by a company",
     "section": "",
-    "text": "For most small apps, start with GitHub Pages. It is free and works for a browser app or map tiles. If your app needs Python or R running on a server, start with Streamlit Community Cloud or Posit Connect Cloud.\nThe right host depends on whether your app is only files, or needs a program running.",
+    "text": "Choose this to get a proof of concept in front of people quickly. If it proves useful, you can move it to your own organisation later.",
     "crumbs": [
       "The four options",
-      "4. Hosted by a company"
+      "3. Hosted by a company"
     ]
   },
   {
-    "objectID": "hosting.html#for-files-only",
-    "href": "hosting.html#for-files-only",
-    "title": "4. Hosted by a company",
-    "section": "For files only",
-    "text": "For files only\nUse these for a browser app or map tiles. GitHub Pages is the simplest place to start.\n\n\n\nHost\nCost\nLimits\nGood for\n\n\n\n\nGitHub Pages\nFree for public projects\n1 GB for the site and about 100 GB of downloads a month\nMost projects. The code, data and app stay together, which helps others reproduce it.\n\n\nHugging Face static Space\nFree\nNo fixed limit on public storage, but it is not guaranteed\nData over 1 GB, or work linked to machine learning\n\n\nCloudflare Pages\nFree\n25 MB per file and 20,000 files\nAn app whose data is stored in Cloudflare R2\n\n\nChatGPT Sites\nIncluded in paid ChatGPT plans\nA test version, with limits that vary by plan and region\nTrying out an idea by describing it, with no code or hosting to set up\n\n\n\nChatGPT Sites is new, and at launch it was not available in the UK or EU, so check your account. Keep your own copy of the code and data, so that you can move the app later.",
+    "objectID": "hosting.html#where-to-start",
+    "href": "hosting.html#where-to-start",
+    "title": "3. Hosted by a company",
+    "section": "Where to start",
+    "text": "Where to start\n\n\n\nWhat you have\nStart with\n\n\n\n\nA browser app or map tiles\nGitHub Pages, or Netlify Drop if you do not use GitHub\n\n\nA Python script\nStreamlit Community Cloud\n\n\nAn R script, or a Shiny app\nPosit Connect Cloud\n\n\nA marimo notebook to show colleagues\nmolab\n\n\nAn idea, but no code\nChatGPT Sites\n\n\nSatellite images\nEarth Engine Apps\n\n\nData that is not public\nRead Private data first",
     "crumbs": [
       "The four options",
-      "4. Hosted by a company"
+      "3. Hosted by a company"
     ]
   },
   {
-    "objectID": "hosting.html#for-apps-that-need-python-or-r-running",
-    "href": "hosting.html#for-apps-that-need-python-or-r-running",
-    "title": "4. Hosted by a company",
-    "section": "For apps that need Python or R running",
-    "text": "For apps that need Python or R running\n\n\n\nHost\nCost\nLimits\nGood for\n\n\n\n\nStreamlit Community Cloud\nFree\nUp to 2.7 GB of memory. Sleeps after 12 hours without visitors.\nA Python app for a small group\n\n\nPosit Connect Cloud\nFree from a public GitHub repository\nShows a “Powered by” badge\nShiny apps in R or Python\n\n\nHugging Face Space\n$9 a month\n16 GB of memory. Sleeps when unused.\nApps that need more memory\n\n\nGoogle Cloud Run\nFree for light use, then by usage\nHarder to set up. Charges for downloads.\nTiTiler, Xpublish or your own program\n\n\n\nIf your data is private, do not assume that a free plan will protect it. Most free plans are meant for public apps. Ask your IT team first, and check who can open both the app and the files behind it.\nOlder guides say that Hugging Face Spaces are free for Python apps. Since July 2026, new ones need a paid plan. Static Spaces are still free.\nIf a browser app will do, it avoids this list altogether. It never sleeps, and no monthly plan can run out.",
+    "objectID": "hosting.html#how-the-hosts-compare",
+    "href": "hosting.html#how-the-hosts-compare",
+    "title": "3. Hosted by a company",
+    "section": "How the hosts compare",
+    "text": "How the hosts compare\n“Getting started” means how much you do before other people can open your app:\n\nEasy: sign up, then upload or paste.\nMedium: put your code on GitHub, then connect it to the host.\nHard: package your program, and set up a cloud account with a bank card.\n\nEvery host here gives you a link to share. Within each table, the easiest is first.\n\nFor files only\nThese suit a browser app or map tiles. The app never sleeps, because no program is running.\n\n\n\nHost\nGetting started\nCost\nWatch out for\n\n\n\n\nNetlify Drop\nEasy. Drag a folder onto the page, then sign up to keep the site.\nFree\nUp to 15 GB of downloads a month. After that, all your sites pause until the next month.\n\n\nCloudflare Pages\nEasy. Drag a folder onto the page.\nFree\n1,000 files if you drag them in, and 25 MB per file. Zarr data can have more files than that.\n\n\nGitHub Pages\nMedium. Upload to GitHub, then switch on one setting.\nFree for public projects\n1 GB for the site, and about 100 GB of downloads a month\n\n\nHugging Face static Space\nMedium. Works in a similar way to GitHub.\nFree\nPublic storage has no fixed limit, but it is not guaranteed\n\n\n\nGitHub Pages takes a little longer to learn, but it keeps the code, data and app together. That makes the work easier to reproduce and to hand over.\n\n\nFor apps that run Python or R\n\n\n\nHost\nGetting started\nCost\nWatch out for\n\n\n\n\nmolab\nEasy. Write or upload a marimo notebook in your browser.\nFree\nStops after 90 minutes without use. Anyone with the link can copy the notebook. Good for a demonstration, not a lasting app.\n\n\nStreamlit Community Cloud\nMedium. Python only.\nFree\nUp to 2.7 GB of memory. Sleeps after 12 hours without visitors.\n\n\nPosit Connect Cloud\nMedium. Shiny, Streamlit, Dash and Bokeh.\nFree, then from $19 a month\nFree apps are always public, and have a monthly allowance\n\n\nHugging Face Space\nMedium. Gradio, or any program packaged with Docker.\n$9 a month\n16 GB of memory, the most in this table for a fixed price. Sleeps when unused.\n\n\nRender\nMedium. Runs most kinds of program.\nFree, then from $7 a month\nOnly 512 MB of memory, which is tight for gridded data. Sleeps after 15 minutes, and takes about a minute to wake.\n\n\nGoogle Cloud Run\nHard. Choose it for TiTiler or Xpublish.\nFree for light use, then by usage\nNo fixed monthly price, so set a budget alert\n\n\n\nMany older guides are out of date on two points:\n\nHugging Face: new Python apps now generally need a paid plan. File-only sites are still free.\nshinyapps.io: it is moving to Posit Connect Cloud during 2027, so start there instead.\n\n\n\nDescribe it, and AI builds it\n\n\n\nHost\nGetting started\nCost\nWatch out for\n\n\n\n\nChatGPT Sites\nEasy. Describe the app in a chat.\nPart of a paid ChatGPT plan\nA test version. From February 2027, hosting over a monthly allowance costs extra.\n\n\nClaude artifacts\nEasy. Describe the app in a chat.\nDepends on your plan\nThe data has to be inside the page, so it must be small. Pages that read data from other websites cannot be shared by link.\n\n\n\nChatGPT Sites did not launch in the UK or EU. By August 2026 it was reported to work in the UK, so check your own account.\nCheck the numbers against your original data before you share anything built this way. Ask for a copy of the code too, so that you can move the app.\n\n\nMade for geospatial data\n\n\n\nHost\nGetting started\nCost\nWatch out for\n\n\n\n\nEarth Engine Apps\nMedium. Write a script in the browser. Many satellite and climate datasets are already there.\nFree for research and teaching\nAn ongoing public service run by a government agency needs a paid licence. The app only runs on Google’s system.\n\n\nEarthmover\nMedium. Load your data as Zarr. It then provides maps and data for your own web page to use.\nFree up to 10 GB\nYou still need to build the web page",
     "crumbs": [
       "The four options",
-      "4. Hosted by a company"
+      "3. Hosted by a company"
     ]
   },
   {
-    "objectID": "hosting.html#for-larger-data",
-    "href": "hosting.html#for-larger-data",
-    "title": "4. Hosted by a company",
-    "section": "For larger data",
-    "text": "For larger data\nOnce your data passes about 1 GB, store it separately from the app. The cost to watch is egress, a charge for data that people download.\n\n\n\nStorage\nCost to store 100 GB for a month\nCost when people download 1 TB in a month\n\n\n\n\nCloudflare R2\nAbout $1.70, with the first 10 GB free\n$0\n\n\nAmazon S3\nAbout $2.30\nAbout $81\n\n\nAWS Open Data programme\n$0 if accepted\n$0\n\n\n\n\nJASMIN offers storage for UK environmental science. Ask whether web pages will be able to read your data.\nSource Cooperative hosts open geospatial data, and already allows web pages to read it.\nEarthmover stores gridded data and runs the map and data services for you. Its free plan includes 10 GB.",
+    "objectID": "hosting.html#private-data",
+    "href": "hosting.html#private-data",
+    "title": "3. Hosted by a company",
+    "section": "Private data",
+    "text": "Private data\nDo not assume that a free plan will protect your data. Ask your IT team whether it may leave your organisation at all.\n\nStreamlit Community Cloud allows one private app, and you choose who can open it.\nPosit Connect Cloud has sign-in for named people only on its $249 a month plan.\nFiles-only hosts are for public data. Hiding the link is not protection.\n\nIf none of these will do, choose your own server.",
     "crumbs": [
       "The four options",
-      "4. Hosted by a company"
+      "3. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "hosting.html#where-to-put-larger-data",
+    "href": "hosting.html#where-to-put-larger-data",
+    "title": "3. Hosted by a company",
+    "section": "Where to put larger data",
+    "text": "Where to put larger data\nOnce your data passes about 1 GB, store it separately from the app. The cost to watch is egress, a charge for data that people download.\n\n\n\nStorage\nCost to store 100 GB for a month\nCost when people download 1 TB in a month\n\n\n\n\nCloudflare R2\nAbout $1.70, with the first 10 GB free\n$0\n\n\nAmazon S3\nAbout $2.30\nAbout $81\n\n\nAWS Open Data programme\n$0 if accepted\n$0\n\n\n\nTwo services are set up for research data:\n\nSource Cooperative hosts open geospatial data, and already allows web pages to read it.\nJASMIN offers storage for UK environmental science. Ask whether web pages will be able to read your data.",
+    "crumbs": [
+      "The four options",
+      "3. Hosted by a company"
+    ]
+  },
+  {
+    "objectID": "hosting.html#moving-to-your-own-organisation",
+    "href": "hosting.html#moving-to-your-own-organisation",
+    "title": "3. Hosted by a company",
+    "section": "Moving to your own organisation",
+    "text": "Moving to your own organisation\nMany projects start with a company, then move once people rely on the app. These choices make the move easier:\n\nUse tools that run anywhere. Browser apps, map tiles, Streamlit and Shiny can all move to another host. Earth Engine Apps would need rewriting.\nKeep the code on GitHub, with a list of the packages and versions it needs.\nPut the data’s web address in one place in the code, so that you can change it once.\nTalk to your IT team early. Ask what they can host, and what they would need from you.\nSet a review date. Decide then whether to move the app, pay for a bigger plan or close it.",
+    "crumbs": [
+      "The four options",
+      "3. Hosted by a company"
     ]
   },
   {
     "objectID": "hosting.html#before-you-choose",
     "href": "hosting.html#before-you-choose",
-    "title": "4. Hosted by a company",
+    "title": "3. Hosted by a company",
     "section": "Before you choose",
-    "text": "Before you choose\n\nCan you leave? Free plans change. Keep the code and data somewhere you control.\nIs the data allowed there? Check its licence, and your organisation’s rules if it is not public.\nWhat happens at the limit? Some hosts pause the app. Others send a bill. Set a spending limit if there is one.",
+    "text": "Before you choose\n\nWhat happens at the limit? Some hosts pause the app. Others send a bill. Set a spending limit if there is one.\nIs the data allowed there? Check its licence and your organisation’s rules.\nWill it be awake for your demonstration? If the host puts apps to sleep, open yours a few minutes before.",
     "crumbs": [
       "The four options",
-      "4. Hosted by a company"
+      "3. Hosted by a company"
     ]
   },
   {

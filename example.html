@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8c3156f6da369c142a084e2a1e35f9b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c87ff2ee0eb32c03c08a07b2cf56dae5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5a4442dc1b94237c1094577c281e19c0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2403619ffc396e3c55d4256f5944e5ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -330,14 +330,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./own-server.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Your own server</span></a>
+  <a href="./hosting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Hosted by a company</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./hosting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Hosted by a company</span></a>
+  <a href="./own-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Your own server</span></a>
   </div>
 </li>
       </ul>
@@ -406,7 +406,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The rainfall comes from <a href="https://catalogue.ceda.ac.uk/uuid/789b3065d74a4c948ab05d33556c86d0/">HadUK-Grid</a>, the Met Office’s 1 km climate record for the UK.</p>
 <section id="how-the-data-was-prepared" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-data-was-prepared">How the data was prepared</h2>
-<p>UKCEH already publishes <a href="https://github.com/NERC-CEH/fdri-gridded-notebooks">two Zarr copies</a> of the daily record from 1891 to 2024, made for Python and R notebooks. They could not be used directly, for two reasons:</p>
+<p><a href="https://github.com/NERC-CEH/fdri-gridded-notebooks">Two public Zarr copies</a> of the daily record from 1891 to 2024 already existed, made for Python and R notebooks. They could not be used directly, for two reasons:</p>
 <ul>
 <li><strong>Browsers were not allowed to read them.</strong> When we tested in December 2026, the storage did not have <a href="./prepare.html#check-that-a-web-page-can-read-it">CORS</a> switched on.</li>
 <li><strong>The chunks were too big for a web page.</strong> That is fine in a notebook, but slow on a phone.</li>
