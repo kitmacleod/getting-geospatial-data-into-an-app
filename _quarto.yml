@@ -11,6 +11,10 @@ website:
   title: "Getting geospatial data into an app"
   description: "A guide for scientists who have gridded data and want other people to explore it."
   site-url: https://kitmacleod.github.io/getting-geospatial-data-into-an-app
+  open-graph: true
+  twitter-card: true
+  image: assets/social.png
+  image-alt: "The first page of the guide Getting geospatial data into an app, with its menu of four options."
   repo-url: https://github.com/kitmacleod/getting-geospatial-data-into-an-app
   favicon: assets/favicon.svg
   page-navigation: true
@@ -45,6 +49,7 @@ website:
 
 format:
   html:
+    canonical-url: true
     lang: en-GB
     respect-user-color-scheme: true
     theme:

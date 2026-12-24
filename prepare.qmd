@@ -1,6 +1,8 @@
 ---
 title: "Preparing your data"
 description: "How the data is cut up usually matters more than the file format."
+pagetitle: "Preparing geospatial data for a web app"
+description-meta: "How to prepare gridded data for a web app: choosing chunks for maps and graphs, starting from NetCDF files, picking a format, and checking a web page can read it."
 ---
 
 ## Do you need to prepare it?

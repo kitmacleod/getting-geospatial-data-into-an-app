@@ -1,6 +1,8 @@
 ---
 title: "1. Browser app"
 description: "The web page reads the data itself. No server is needed."
+pagetitle: "Browser apps for geospatial data"
+description-meta: "Build an app that reads gridded data in the visitor's browser, with no server. Compares JavaScript with zarrita.js, marimo, Shinylive and ready-made viewers, and their limits."
 ---
 
 ::: {.summary}

@@ -1,6 +1,8 @@
 ---
 title: "2. Map tiles"
 description: "You draw the map in advance. People zoom and look."
+pagetitle: "Map tiles for geospatial data"
+description-meta: "When to publish geospatial data as map tiles drawn in advance, how tiles work, how to get started, and when a browser app suits your data better."
 ---
 
 ::: {.summary}

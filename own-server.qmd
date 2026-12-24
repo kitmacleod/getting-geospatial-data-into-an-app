@@ -1,6 +1,8 @@
 ---
 title: "4. Your own server"
 description: "You or your organisation run a program that answers each request."
+pagetitle: "Running a geospatial data app on your own server"
+description-meta: "When a geospatial data app needs its own server, how one works, ways to build it, and the limits to weigh up before you run it yourself."
 ---
 
 ::: {.summary}

@@ -1,6 +1,8 @@
 ---
 title: "3. Hosted by a company"
 description: "Another company keeps your app online. Good for trying out an idea, and often free."
+pagetitle: "Hosting a geospatial data app"
+description-meta: "Compare places to host a geospatial data app, for plain files or for Python and R, with where to put larger data and how to move to your own organisation later."
 ---
 
 ::: {.summary}

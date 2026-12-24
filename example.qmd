@@ -2,6 +2,7 @@
 title: "Example: UK rainfall"
 description: "A browser app that shows a map for any day of 2024, and a graph for any place."
 toc: false
+description-meta: "A working example of a browser app: UK daily rainfall for 2024 from HadUK-Grid, as maps for any day and graphs for any place, with how the data was prepared."
 ---
 
 [Open the app](apps/rainfall/index.html). It is a [browser app](browser-app.qmd) hosted free on GitHub Pages. At the bottom, it lists every piece of data your browser fetches.

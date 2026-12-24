@@ -1,6 +1,7 @@
 ---
 title: "Words explained"
 toc: false
+description-meta: "Plain-English meanings of the terms used in this guide to getting geospatial data into an app, such as browser and chunk."
 ---
 
 Browser
