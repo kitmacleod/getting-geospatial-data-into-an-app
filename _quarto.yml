@@ -45,6 +45,7 @@ website:
             text: Words explained
   page-footer:
     left: "Prices and limits checked in December 2026."
+    center: "Visits are counted with [GoatCounter](https://www.goatcounter.com/)."
     right: "[Suggest a change](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/issues)"
 
 format:
