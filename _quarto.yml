@@ -45,7 +45,7 @@ website:
             text: Words explained
   page-footer:
     left: "Prices and limits checked in December 2026."
-    right: "[Suggest a change](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/issues)"
+    right: "[Suggest a change](https://github.com/kitmacleod/getting-geospatial-data-into-an-app/issues) · [Code on GitHub](https://github.com/kitmacleod/getting-geospatial-data-into-an-app)"
 
 format:
   html:
